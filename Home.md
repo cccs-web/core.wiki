@@ -8,8 +8,8 @@ This site is intended for developers. For those seeking information about [CCCS]
 
 ## Technical Documentation
 
-[[Framework Components | List of tools utilised by this application]]
+- [[List of tools utilised by this application | Framework Components]]
 
-[[Installation]]
+- [[Installation notes | Installation]]
 
-[[Mapping]]
+- [[Mapping | Mapping]]
