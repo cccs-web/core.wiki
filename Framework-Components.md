@@ -11,7 +11,7 @@ The CCCS team would like to acknowledge some of the great tools we rely on for w
 - virtualenvwrapper [server]
   - [installation guide](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
 
-### ENVIRONMENT
+### Environment
 
 Our web application environment is structured on the following component software:
 
