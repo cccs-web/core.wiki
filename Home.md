@@ -1,8 +1,12 @@
 # CCCS Web Services
 
-## Technical Documentation
+## Overview
 
-This is for developers. For general help and information go to [www.crossculturalconsult.com](http://wwwcrossculturalconsult.com).
+This site provides technical documentation describing how to to deploy and manipulate a [Django](https://www.djangoproject.com/)-based web application framework.
+
+This site is intended for developers. For those seeking information about [CCCS](http://wwwcrossculturalconsult.com), please visit our [website](http://wwwcrossculturalconsult.com).
+
+## Technical Documentation
 
 [[Installation]]
 
