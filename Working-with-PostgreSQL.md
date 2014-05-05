@@ -1,0 +1,1 @@
+installed PostgreSQL: `sudo apt-get install postgresql`
