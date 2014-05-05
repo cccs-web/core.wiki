@@ -11,16 +11,8 @@
 
 	~ $ sudo apt-get install binutils libproj-dev gdal-bin libgeo-proj4-perl libjson0-dev
 
-3. Install Git:
 
-	~ $ sudo apt-get install git 
-
-4. [Install Mezzanine](https://www.digitalocean.com/community/articles/how-to-install-and-get-started-with-django-based-mezzanine-cms-on-ubuntu)
-
-
-## Set up PostGIS
-
-Adapted from [here](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
+3. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
 	~ $ sudo apt-get install postgresql-9.1 postgresql-contrib-9.1 postgresql-server-dev-9.1 libpq-dev
 	...
@@ -32,9 +24,21 @@ Adapted from [here](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1
 	...
 	~ $ sudo apt-get install postgresql-9.1-postgis-2.0
 
+4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
+
+	~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev 
+	...
+	~ $ sudo apt-get install git 
+
+5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
+
+6.[Install Django](https://www.digitalocean.com/community/articles/installing-django-on-ubuntu-12-04--4)
+	~ $ apt-get install python-imaging python-pythonmagick python-markdown python-textile python-docutils
+	~ $ sudo apt-get install python-django
+
+7. [Install Mezzanine](https://www.digitalocean.com/community/articles/how-to-install-and-get-started-with-django-based-mezzanine-cms-on-ubuntu)
 
 ## Set up the database and user
-
 Add the database and database user:
 
     psql -c "CREATE USER cccs WITH PASSWORD 'password';"
@@ -49,5 +53,8 @@ Add the database and database user:
   - Success.
 - [install Mezzanine ](https://www.digitalocean.com/community/articles/how-to-install-and-get-started-with-django-based-mezzanine-cms-on-ubuntu) to /var/www/production/mezzanine_env/
 
+## Install Nginx
+
+- we followed Step 5 [in this article](https://www.digitalocean.com/community/articles/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04) by `sudo vi /etc/php5/fpm/php.ini`  then setting `cgi.fix_pathinfo=0` followed by `sudo vi /etc/php5/fpm/pool.d/www.conf` and replacing `listen = /var/run/php5-fpm.sock` with `listen = /var/run/php5-fpm.sock`; this changed my error message to 'cannot connect to database'; restarted mysql - everything running smoothly.
 
 ## Configure local settings
