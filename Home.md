@@ -13,3 +13,9 @@ This site is intended for developers. For those seeking information about [CCCS]
 - [[Installation notes | Installation]]
 
 - [[Mapping | Mapping]]
+
+## User References
+
+- [[Working with Git]]
+
+- [[Working with PostgreSQL]]
