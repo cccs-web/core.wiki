@@ -1,4 +1,4 @@
-### Server Operating System
+### Operating System
 
 This web app has been built and tested using Ubuntu 12.04.4.
 
