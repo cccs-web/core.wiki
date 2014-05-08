@@ -1,3 +1,5 @@
+These instructions are for Ubuntu 12.04 LTS although we've also managed to get things up and running on 14.04 LTS.
+
 ## Set up the server environment
 
 1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine):
@@ -14,15 +16,11 @@
 
 3. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
-	~ $ sudo apt-get install postgresql-9.1 postgresql-contrib-9.1 postgresql-server-dev-9.1 libpq-dev
-	...
-	~ $ sudo apt-get install python-software-properties
-	...
-	~ $ sudo apt-add-repository ppa:ubuntugis/ubuntugis-unstable
-	...
+	~ $ sudo apt-add-repository ppa:ubuntugis/ppa
+
 	~ $ sudo apt-get update
-	...
-	~ $ sudo apt-get install postgresql-9.1-postgis-2.0
+
+	~ $ sudo apt-get install postgresql-9.3-postgis-2.1
 
 4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
 
@@ -32,29 +30,73 @@
 
 5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
 
-6.[Install Django](https://www.digitalocean.com/community/articles/installing-django-on-ubuntu-12-04--4)
-	~ $ apt-get install python-imaging python-pythonmagick python-markdown python-textile python-docutils
-	~ $ sudo apt-get install python-django
+7. Create a new virtual environment and work within it
 
-7. [Install Mezzanine](https://www.digitalocean.com/community/articles/how-to-install-and-get-started-with-django-based-mezzanine-cms-on-ubuntu)
+        ~ $ mkvirtualenv cccs_web
 
-## Set up the database and user
-Add the database and database user:
+8. Clone the repository and install the requirements
 
-    psql -c "CREATE USER cccs WITH PASSWORD 'password';"
-    psql -c "CREATE DATABASE cccs WITH OWNER cccs;"
+         (cccs_web)~ $ git clone git@github.com:cccs-web/core.git cccs_web
 
+         (cccs_web)~ $ cd cccs_web
 
-## Set up the web application file directory
+         (cccs_web)~/cccs_web $ pip install -r requirements.txt
 
-- initialized empty Git repository in /var/www/ by running `git init`
+This installs Django, Mezzanine and the other required Python modules.
 
-- [clone GitHub repository](https://help.github.com/articles/create-a-repo) to your local environment using `git clone git://github.com/cccs-web/core.git 'local_repo'`
-  - Success.
-- [install Mezzanine ](https://www.digitalocean.com/community/articles/how-to-install-and-get-started-with-django-based-mezzanine-cms-on-ubuntu) to /var/www/production/mezzanine_env/
+Obtain a copy of local_settings.py and place it in ~/cccs_web/core.
 
-## Install Nginx
+## Set up postgresql
 
-- we followed Step 5 [in this article](https://www.digitalocean.com/community/articles/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-12-04) by `sudo vi /etc/php5/fpm/php.ini`  then setting `cgi.fix_pathinfo=0` followed by `sudo vi /etc/php5/fpm/pool.d/www.conf` and replacing `listen = /var/run/php5-fpm.sock` with `listen = /var/run/php5-fpm.sock`; this changed my error message to 'cannot connect to database'; restarted mysql - everything running smoothly.
+Postgres can be fiddly to set up. Google is your friend.
 
-## Configure local settings
+1. Switch to postgres and add yourself as a super user:
+
+        ~ $ sudo -iu postgres
+        ~ $ psql -c 'CREATE USER <username> WITH SUPERUSER;'
+
+2. Add the cccs database and user.
+
+         ~ $ psql -c "CREATE USER cccs WITH PASSWORD 'password';"
+
+This is most likely going to be achieved by using a dump of an existing database:
+
+To make the database dump use pg_dump on an existing server with a valid cccs database thus:
+
+        ~ $ pg_dump -o -Fc cccs >>> cccs.pg_dump
+
+Then restore it on the target system thus:
+
+        ~ $ pg_restore -d postgres -C cccs.pg_dump
+
+Then ensure that the user has full access:
+
+        ~ $ psql -c "GRANT ALL PRIVILEGES ON cccs TO cccs;"
+
+If creating a database from scratch:
+
+         (cccs_web)~ $ django createdb
+
+Then postgis enable the result:
+
+         (cccs_web)~ $ psql cccs
+         cccs=# CREATE EXTENSION postgis;
+         cccs=# CREATE EXTENSION postgis_topology;
+
+The cccs user must use md5 rather than peer access for postgres. Edit /etc/postgresql/9.3/main/pg_hba.conf and add a line for cccs with md5 access specified.
+
+## Install Nginx and upstart job
+
+This is for public facing servers only.
+
+         ~ $ sudo apt-get install nginx
+
+         ~ $ sudo ln -s /home/<user>/production/_deploy/production_nginx /etc/nginx/sites-available/production
+
+         ~ $ sudo ln -s /etc/nginx/sites-available/production /etc/nginx/sites-enabled/production
+
+         ~ $ sudo service nginx restart
+
+         ~ $ sudo cp production/_deploy/production_upstart.conf /etc/init/webcore_production.conf
+
+         ~ $ sudo service webcore_production start
