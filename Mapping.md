@@ -4,3 +4,5 @@ The maps are presented using [OpenLayers javascript](http://docs.openlayers.org/
 
 A [cccsmap app](/cccs-web/core/tree/master/cccsmap) has been added which provides all of the necessary openlayers and service infrastructure plus a basic importing utility.
 
+Currently the data is served as an entire point set [here](http://production.crossculturalconsult.com/maps/villages/) and there is a test map available [here](http://production.crossculturalconsult.com/maps/test/).
+
