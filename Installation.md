@@ -22,8 +22,7 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
 
-	~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev 
-	...
+        ~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev 
 	~ $ sudo apt-get install git 
 
 5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
