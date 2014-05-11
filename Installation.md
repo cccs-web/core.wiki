@@ -4,8 +4,10 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine):
 
-        ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
-        build-essential gfortran libatlas-dev libatlas3-base python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
+        ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 \
+        libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
+        build-essential gfortran libatlas-dev libatlas3-base \
+        python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
 
 2. Install the geospatial libraries
 
