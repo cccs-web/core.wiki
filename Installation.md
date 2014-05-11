@@ -11,16 +11,14 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 2. Install the geospatial libraries
 
-	~ $ sudo apt-get install binutils libproj-dev gdal-bin libgeo-proj4-perl libjson0-dev
+        ~ $ sudo apt-get install binutils libproj-dev gdal-bin libgeo-proj4-perl libjson0-dev
 
 
 3. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
-	~ $ sudo apt-add-repository ppa:ubuntugis/ppa
-
-	~ $ sudo apt-get update
-
-	~ $ sudo apt-get install postgresql-9.3-postgis-2.1
+        ~ $ sudo apt-add-repository ppa:ubuntugis/ppa
+        ~ $ sudo apt-get update
+        ~ $ sudo apt-get install postgresql-9.3-postgis-2.1
 
 4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
 
