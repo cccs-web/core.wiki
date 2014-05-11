@@ -60,7 +60,7 @@ This installs Django, Mezzanine and the other required Python modules.
 
 Obtain a copy of local_settings.py and place it in ~/cccs_web/core.
 
-## Configure the virtual environment for easy use
+## Configure the virtual environment
 
 To work with the application without needing to directly invoke 'manage.py':
 
