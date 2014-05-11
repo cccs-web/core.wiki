@@ -60,6 +60,32 @@ This installs Django, Mezzanine and the other required Python modules.
 
 Obtain a copy of local_settings.py and place it in ~/cccs_web/core.
 
+## Configure the virtual environment for easy use
+
+To work with the application without needing to directly invoke 'manage.py':
+
+1. Switch to the virtual environment.
+
+     ~ $ workon cccs_web
+
+2. In the root directory (the working copy clone target), set up the project and add the folder to the path.
+
+```
+~ $ cd cccs_web
+~ $ setvirtualenvproject cccs_web
+~ $ add2virtualenv .
+```
+
+This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
+
+3. Set the default settings module
+```
+(cccs_web) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
+```
+
+This command may need editing for your particular set up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.
+
+
 ## Set up postgresql
 
 Postgres can be fiddly to set up. Google is your friend.
