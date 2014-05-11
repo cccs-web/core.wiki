@@ -6,7 +6,7 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
         ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 \
         libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
-        build-essential gfortran libatlas-dev libatlas3-base \
+        build-essential gfortran libatlas-dev \
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
 
 2. Install the geospatial libraries
@@ -25,7 +25,24 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
         ~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
         ~ $ sudo apt-get install git 
 
+4. Install pip
+PIP is used to conveniently install Python modules needed for the project. If 'which pip' returns a path to pip, it is already installed. If it is not installed, follow these instructions:
+
+```
+~ $ wget http://python-distribute.org/distribute_setup.py
+...
+~ $ sudo python distribute_setup.py 
+...
+~ $ which easy_install
+/usr/local/bin/easy_install
+~ $ sudo easy_install pip
+...
+~ $ which pip
+/usr/local/bin/pip
+```
+
 5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
+Install virtualenvwrapper with sudo. Follow the instuctions [here](http://virtualenvwrapper.readthedocs.org/en/latest/install.html#basic-installation)
 
 7. Create a new virtual environment and work within it
 
