@@ -44,6 +44,8 @@ PIP is used to conveniently install Python modules needed for the project. If 'w
 5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
 Install virtualenvwrapper with sudo. Follow the instuctions [here](http://virtualenvwrapper.readthedocs.org/en/latest/install.html#basic-installation)
 
+Once complete make sure the virtual env commands work (e.g. mkvirtualenv). If they don't, add the script to your .bashrc as per the above link.
+
 7. Create a new virtual environment and work within it
 
         ~ $ mkvirtualenv cccs_web
