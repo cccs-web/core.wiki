@@ -16,54 +16,76 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 3. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
+*For Ubuntu 12.04*: 
+
+        ~ $ sudo apt-add-repository ppa:ubuntugis/ppa
+        ~ $ sudo apt-get update
+        ~ $ sudo apt-get install postgres9.1-postgis
+        ~ $ sudo apt-get install postgresql-server-dev-9.1
+
+*For Ubuntu 14.04*: 
+
         ~ $ sudo apt-add-repository ppa:ubuntugis/ppa
         ~ $ sudo apt-get update
         ~ $ sudo apt-get install postgresql-9.3-postgis-2.1
+        ~ $ sudo apt-get install postgresql-server-dev-9.3
 
 4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
 
         ~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
         ~ $ sudo apt-get install git 
 
-4. Install pip
-PIP is used to conveniently install Python modules needed for the project. If 'which pip' returns a path to pip, it is already installed. If it is not installed, follow these instructions:
+5. Install pip
 
-```
-~ $ wget http://python-distribute.org/distribute_setup.py
-...
-~ $ sudo python distribute_setup.py 
-...
-~ $ which easy_install
-/usr/local/bin/easy_install
-~ $ sudo easy_install pip
-...
-~ $ which pip
-/usr/local/bin/pip
-```
+NOTE: PIP is used to conveniently install Python modules needed for the project. If 'which pip' returns a path to pip, it is already installed. If it is not installed, follow these instructions:
 
-5. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
-Install virtualenvwrapper with sudo. Follow the instuctions [here](http://virtualenvwrapper.readthedocs.org/en/latest/install.html#basic-installation)
+get 'distribute_setup.py': 
 
-Once complete make sure the virtual env commands work (e.g. mkvirtualenv). If they don't:
+        ~ $ wget http://python-distribute.org/distribute_setup.py
+        ~ $ sudo python distribute_setup.py 
 
-    cd /usr/local/bin
-    ls
-    source /usr/local/bin/virtualenvwrapper.sh
+verify `easy install`:
+
+        ~ $ which easy_install
+        /usr/local/bin/easy_install
+
+install `pip`:
+
+        ~ $ sudo easy_install pip
+
+verify `pip`:
+
+        ~ $ which pip
+        /usr/local/bin/pip
 
 
-    mkvirtualenv cccs_web
-    deactivate
-
-    echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc
-
-    tail .bashrc
-
-
-... or add the script to your .bashrc as per the above link.
+6. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
+Install `virtualenvwrapper` with `sudo`.
 
 7. Create a new virtual environment and work within it
 
         ~ $ mkvirtualenv cccs_web
+
+NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+
+- check that 'virtualenvwrapper.sh' is in `/usr/local/bin`
+
+- assuming that it is, use the `source` command to pass the contents of 'virtualenvwrapper.sh'to the Tcl interpreter:
+    source /usr/local/bin/virtualenvwrapper.sh
+
+- verify that this works by re-running the virtualenv command:
+
+    mkvirtualenv cccs_web
+
+- exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
+
+    deactivate
+    echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc
+
+- verify contents of `.bashrc`
+
+    tail .bashrc
+
 
 8. Clone the repository and install the requirements
 
