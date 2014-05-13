@@ -86,13 +86,10 @@ NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these st
 
     tail .bashrc
 
-
 8. Clone the repository and install the requirements
 
          (cccs_web)~ $ git clone git@github.com:cccs-web/core.git cccs_web
-
          (cccs_web)~ $ cd cccs_web
-
          (cccs_web)~/cccs_web $ pip install -r requirements.txt
 
 This installs Django, Mezzanine and the other required Python modules.
@@ -169,13 +166,8 @@ The cccs user must use md5 rather than peer access for postgres. Edit /etc/postg
 This is for public facing servers only.
 
          ~ $ sudo apt-get install nginx
-
          ~ $ sudo ln -s /home/<user>/production/_deploy/production_nginx /etc/nginx/sites-available/production
-
          ~ $ sudo ln -s /etc/nginx/sites-available/production /etc/nginx/sites-enabled/production
-
          ~ $ sudo service nginx restart
-
          ~ $ sudo cp production/_deploy/production_upstart.conf /etc/init/webcore_production.conf
-
          ~ $ sudo service webcore_production start
