@@ -4,10 +4,14 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine):
 
-        ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 \
+        ~ $ sudo apt-get install libblas3gf libc6 \
         libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
         build-essential gfortran libatlas-dev \
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
+
+1. If you can, also install these:
+
+        ~ $ libamd2.2.0 libumfpack5.4.0 
 
 2. Install the geospatial libraries
 
@@ -60,13 +64,16 @@ verify `pip`:
 
 
 6. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
-Install `virtualenvwrapper` with `sudo`.
 
-7. Create a new virtual environment and work within it
+        ~ $ sudo apt-get install virtualenvwrapper
 
-        ~ $ mkvirtualenv cccs_web
+7. Create a new virtual environment
 
-NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+        ~ $ mkvirtualenv cccs
+
+and work within it: `workon cccs`
+
+**NOTE:** If the `mkvirtualenv` returns a "command not found" error, follow these steps:
 
 - check that 'virtualenvwrapper.sh' is in `/usr/local/bin`
 
@@ -88,9 +95,9 @@ NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these st
 
 8. Clone the repository and install the requirements
 
-         (cccs_web)~ $ git clone git@github.com:cccs-web/core.git cccs_web
-         (cccs_web)~ $ cd cccs_web
-         (cccs_web)~/cccs_web $ pip install -r requirements.txt
+         (cccs)~ $ git clone git@github.com:cccs-web/core.git cccs_web
+         (cccs)~ $ cd cccs_web
+         (cccs)~/cccs_web $ pip install -r requirements.txt
 
 This installs Django, Mezzanine and the other required Python modules.
 
