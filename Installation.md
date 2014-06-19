@@ -82,7 +82,7 @@ and work within it: `workon cccs`
 
 - verify that this works by re-running the virtualenv command:
 
-    mkvirtualenv cccs_web
+    mkvirtualenv cccs
 
 - exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
 
@@ -109,7 +109,7 @@ To work with the application without needing to directly invoke 'manage.py':
 
 1. Switch to the virtual environment.
 
-     ~ $ workon cccs_web
+     ~ $ workon cccs
 
 2. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
@@ -123,7 +123,7 @@ This will move you into this directory when you 'workon' the virtualenv in futur
 
 3. Set the default settings module
 ```
-(cccs_web) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
+(cccs) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
 ```
 
 This command may need editing for your particular set up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.
@@ -158,11 +158,11 @@ Then ensure that the user has full access:
 
 If creating a database from scratch:
 
-         (cccs_web)~ $ django createdb
+         (cccs)~ $ django createdb
 
 Then postgis enable the result:
 
-         (cccs_web)~ $ psql cccs
+         (cccs)~ $ psql cccs
          cccs=# CREATE EXTENSION postgis;
          cccs=# CREATE EXTENSION postgis_topology;
 
