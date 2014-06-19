@@ -114,7 +114,7 @@ To work with the application without needing to directly invoke 'manage.py':
 2. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
 ```
-~ $ cd cccs_web
+~ $ cd cccs
 ~ $ setvirtualenvproject cccs_web
 ~ $ add2virtualenv .
 ```
@@ -123,7 +123,7 @@ This will move you into this directory when you 'workon' the virtualenv in futur
 
 3. Set the default settings module
 ```
-(cccs) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
+(cccs) ~/cccs $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs/bin/postactivate
 ```
 
 This command may need editing for your particular set up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.
