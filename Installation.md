@@ -4,14 +4,10 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine):
 
-        ~ $ sudo apt-get install libblas3gf libc6 \
+        ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 \
         libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
         build-essential gfortran libatlas-dev \
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
-
-1. If you can, also install these:
-
-        ~ $ libamd2.2.0 libumfpack5.4.0 
 
 2. Install the geospatial libraries
 
@@ -64,16 +60,13 @@ verify `pip`:
 
 
 6. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
+Install `virtualenvwrapper` with `sudo`.
 
-        ~ $ sudo apt-get install virtualenvwrapper
+7. Create a new virtual environment and work within it
 
-7. Create a new virtual environment
+        ~ $ mkvirtualenv cccs_web
 
-        ~ $ mkvirtualenv cccs
-
-and work within it: `workon cccs`
-
-**NOTE:** If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these steps:
 
 - check that 'virtualenvwrapper.sh' is in `/usr/local/bin`
 
@@ -82,7 +75,7 @@ and work within it: `workon cccs`
 
 - verify that this works by re-running the virtualenv command:
 
-    mkvirtualenv cccs
+    mkvirtualenv cccs_web
 
 - exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
 
@@ -95,9 +88,9 @@ and work within it: `workon cccs`
 
 8. Clone the repository and install the requirements
 
-         (cccs)~ $ git clone git@github.com:cccs-web/core.git cccs_web
-         (cccs)~ $ cd cccs_web
-         (cccs)~/cccs_web $ pip install -r requirements.txt
+         (cccs_web)~ $ git clone git@github.com:cccs-web/core.git cccs_web
+         (cccs_web)~ $ cd cccs_web
+         (cccs_web)~/cccs_web $ pip install -r requirements.txt
 
 This installs Django, Mezzanine and the other required Python modules.
 
@@ -109,12 +102,12 @@ To work with the application without needing to directly invoke 'manage.py':
 
 1. Switch to the virtual environment.
 
-     ~ $ workon cccs
+     ~ $ workon cccs_web
 
 2. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
 ```
-~ $ cd cccs
+~ $ cd cccs_web
 ~ $ setvirtualenvproject cccs_web
 ~ $ add2virtualenv .
 ```
@@ -123,7 +116,7 @@ This will move you into this directory when you 'workon' the virtualenv in futur
 
 3. Set the default settings module
 ```
-(cccs) ~/cccs $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs/bin/postactivate
+(cccs_web) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
 ```
 
 This command may need editing for your particular set up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.
@@ -158,11 +151,11 @@ Then ensure that the user has full access:
 
 If creating a database from scratch:
 
-         (cccs)~ $ django createdb
+         (cccs_web)~ $ django createdb
 
 Then postgis enable the result:
 
-         (cccs)~ $ psql cccs
+         (cccs_web)~ $ psql cccs
          cccs=# CREATE EXTENSION postgis;
          cccs=# CREATE EXTENSION postgis_topology;
 
