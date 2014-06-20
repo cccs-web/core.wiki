@@ -146,7 +146,7 @@ This is most likely going to be achieved by using a dump of an existing database
 
 To make the database dump use pg_dump on an existing server with a valid cccs database thus:
 
-        ~ $ pg_dump -o -Fc cccs > cccs.pg_dump
+        ~ $ pg_dump -o -Fc cccs >>> cccs.pg_dump
 
 Then restore it on the target system thus:
 
