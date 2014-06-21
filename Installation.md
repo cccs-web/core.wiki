@@ -160,7 +160,7 @@ To work with the application without needing to directly invoke 'manage.py':
 
 1. Ensure that the user has full access:
 
-        ~ $ psql -c "GRANT ALL PRIVILEGES ON cccs TO cccs;"
+        ~ $ psql -c "GRANT ALL PRIVILEGES ON cccs TO cccs"
 
 6. Sync the database:
 
