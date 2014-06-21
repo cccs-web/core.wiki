@@ -166,6 +166,17 @@ To work with the application without needing to directly invoke 'manage.py':
 
         (abadi)~ $ django syncdb
 
+### Dealing with locale issues
+
+Postgres is very fussy about database locales. If the database you attempt to restore was created in a different locale, you may find that it will fail with an "Invalid locale name: <locale_name>". If this happens, add the locale and restart the postgres service:
+
+    ~ $ sudo locale-gen en_AU.UTF-8
+    Generating locales...
+      en_AU.UTF-8... done
+    Generation complete.
+    ~ $ sudo service postgresql restart
+     * Restarting PostgreSQL 9.3 database server     [ OK ]
+
 ## Install Nginx and upstart job
 
 This is for public facing servers only.
@@ -176,3 +187,7 @@ This is for public facing servers only.
          ~ $ sudo service nginx restart
          ~ $ sudo cp production/_deploy/production_upstart.conf /etc/init/webcore_production.conf
          ~ $ sudo service webcore_production start
+
+## Start your test local test site!
+
+    django runserver
