@@ -2,26 +2,37 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 ## Set up the server environment
 
-1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine):
+1. If using the server edition of Ubuntu, [enable the universe repository](https://help.ubuntu.com/community/Repositories/CommandLine).
 
-        ~ $ sudo apt-get install libamd2.2.0 libblas3gf libc6 \
+1. Install linux packages:
+
+        sudo apt-get install libamd2.2.0 libblas3gf libc6 \
         libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
         build-essential gfortran libatlas-dev \
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
 
-2. Install the geospatial libraries
+   **NOTE**: Some of the packages may not load.  Ubuntu 14.04 has trouble with `libamd2.2.0` and `libumfpack5.4.0`.  If that is the case, just remove the offending packages.  It's unlikely that you'll enocounter bugs (and if you do, it's likely you'll know how to fix them). 
 
-        ~ $ sudo apt-get install binutils libproj-dev gdal-bin libgeo-proj4-perl libjson0-dev
+3. Fix image libraries
 
+   Ubuntu has these in an 'unusual' location for debian, so the following links ensure that things like Pillow find them.
 
-3. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libfreetype.so /usr/lib
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib
+
+1. Install the geospatial libraries
+
+        sudo apt-get install binutils libproj-dev gdal-bin libgeo-proj4-perl libjson0-dev
+
+1. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
 *For Ubuntu 12.04*: 
 
-        ~ $ sudo apt-add-repository ppa:ubuntugis/ppa
-        ~ $ sudo apt-get update
-        ~ $ sudo apt-get install postgres9.1-postgis
-        ~ $ sudo apt-get install postgresql-server-dev-9.1
+        sudo apt-add-repository ppa:ubuntugis/ppa
+        sudo apt-get update
+        sudo apt-get install postgres9.1-postgis
+        sudo apt-get install postgresql-server-dev-9.1
 
 *For Ubuntu 14.04*: 
 
@@ -30,61 +41,49 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
         ~ $ sudo apt-get install postgresql-9.3-postgis-2.1
         ~ $ sudo apt-get install postgresql-server-dev-9.3
 
-4. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
+1. [Install Git](http://git-scm.com/book/en/Getting-Started-Installing-Git):
 
         ~ $ apt-get install libcurl4-gnutls-dev libexpat1-dev gettext libz-dev libssl-dev
         ~ $ sudo apt-get install git 
 
-5. Install pip
+1. Install pip
 
-NOTE: PIP is used to conveniently install Python modules needed for the project. If 'which pip' returns a path to pip, it is already installed. If it is not installed, follow these instructions:
+    **NOTE:** PIP is used to conveniently install Python modules needed for the project. If 'which pip' returns a path to pip, it is already installed. If it is not installed, follow these instructions:
 
-get 'distribute_setup.py': 
+   get 'distribute_setup.py': 
 
         ~ $ wget http://python-distribute.org/distribute_setup.py
         ~ $ sudo python distribute_setup.py 
-
-verify `easy install`:
+   verify `easy install`:
 
         ~ $ which easy_install
-        /usr/local/bin/easy_install
-
-install `pip`:
+        >> /usr/local/bin/easy_install
+   install `pip`:
 
         ~ $ sudo easy_install pip
-
-verify `pip`:
+   verify `pip`:
 
         ~ $ which pip
-        /usr/local/bin/pip
+        >> /usr/local/bin/pip
 
-
-6. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
+1. [Install virtualenwrapper](http://virtualenvwrapper.readthedocs.org/en/latest/install.html)
 Install `virtualenvwrapper` with `sudo`.
 
-7. Create a new virtual environment and work within it
+1. Create a new virtual environment and work within it
 
-        ~ $ mkvirtualenv cccs_web
+        mkvirtualenv cccs_web
 
-NOTEL If the `mkvirtualenv` returns a "command not found" error, follow these steps:
-
-- check that 'virtualenvwrapper.sh' is in `/usr/local/bin`
-
-- assuming that it is, use the `source` command to pass the contents of 'virtualenvwrapper.sh'to the Tcl interpreter:
-    source /usr/local/bin/virtualenvwrapper.sh
-
-- verify that this works by re-running the virtualenv command:
-
-    mkvirtualenv cccs_web
-
-- exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
-
-    deactivate
-    echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc
-
-- verify contents of `.bashrc`
-
-    tail .bashrc
+   NOTE: If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+   - check that `virtualenvwrapper.sh` is in `/usr/local/bin`; if not, use `locate virtualenvwrapper.sh` and then `ln -s` to the install location
+   - use the `source` command to pass the contents of 'virtualenvwrapper.sh'to the Tcl interpreter:
+        ~ $ source /usr/local/bin/virtualenvwrapper.sh
+   - verify that this works by re-running the virtualenv command:
+        ~ $ mkvirtualenv abadi
+   - exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
+        ~ $ deactivate
+        ~ $ echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc
+   - verify contents of `.bashrc`
+        ~ $ tail .bashrc
 
 8. Clone the repository and install the requirements
 
@@ -111,7 +110,6 @@ To work with the application without needing to directly invoke 'manage.py':
 ~ $ setvirtualenvproject cccs_web
 ~ $ add2virtualenv .
 ```
-
 This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
 
 3. Set the default settings module
