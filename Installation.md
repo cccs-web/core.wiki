@@ -27,14 +27,14 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. [Install PostGIS](http://trac.osgeo.org/postgis/wiki/UsersWikiPostGIS20Ubuntu1204)
 
-*For Ubuntu 12.04*: 
+   * For Ubuntu 12.04*: 
 
         sudo apt-add-repository ppa:ubuntugis/ppa
         sudo apt-get update
         sudo apt-get install postgres9.1-postgis
         sudo apt-get install postgresql-server-dev-9.1
 
-*For Ubuntu 14.04*: 
+   * For Ubuntu 14.04*: 
 
         ~ $ sudo apt-add-repository ppa:ubuntugis/ppa
         ~ $ sudo apt-get update
@@ -71,7 +71,7 @@ Install `virtualenvwrapper` with `sudo`.
 
 1. Create a new virtual environment and work within it
 
-        mkvirtualenv cccs_web
+        mkvirtualenv cccs
 
    NOTE: If the `mkvirtualenv` returns a "command not found" error, follow these steps:
    - check that `virtualenvwrapper.sh` is in `/usr/local/bin`; if not, use `locate virtualenvwrapper.sh` and then `ln -s` to the install location
@@ -85,15 +85,16 @@ Install `virtualenvwrapper` with `sudo`.
    - verify contents of `.bashrc`
         ~ $ tail .bashrc
 
-8. Clone the repository and install the requirements
+1. Clone the repository and install the requirements
 
-         (cccs_web)~ $ git clone git@github.com:cccs-web/core.git cccs_web
-         (cccs_web)~ $ cd cccs_web
-         (cccs_web)~/cccs_web $ pip install -r requirements.txt
+         (cccs)~ $ git clone git@github.com:cccs-web/core.git cccs_web
+         (cccs)~ $ cd cccs_web
+         (cccs)~/cccs_web $ pip install -r requirements.txt
 
 This installs Django, Mezzanine and the other required Python modules.
 
 Obtain a copy of local_settings.py and place it in ~/cccs_web/core.
+
 
 ## Configure the virtual environment
 
@@ -101,24 +102,23 @@ To work with the application without needing to directly invoke 'manage.py':
 
 1. Switch to the virtual environment.
 
-     ~ $ workon cccs_web
+     workon cccs
 
-2. In the root directory (the working copy clone target), set up the project and add the folder to the path.
+1. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
-```
-~ $ cd cccs_web
-~ $ setvirtualenvproject cccs_web
-~ $ add2virtualenv .
-```
-This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
+    cd cccs_web
+    setvirtualenvproject cccs_web
+    add2virtualenv .
+   This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
 
-3. Set the default settings module
-```
-(cccs_web) ~/cccsweb $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
-```
+1. Set the default settings module
 
-This command may need editing for your particular set up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.
+    (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
+   **NOTE:** This command may need editing for your particular set-up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.  For the mapping app, use:
 
+    (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings.local' >> ~/.virtualenvs/cccs_web/bin/postactivate
+
+1. alias django into your `~/.bashrc` (`alias django='django-admin.py'`)
 
 ## Set up postgresql
 
