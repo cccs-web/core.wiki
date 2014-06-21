@@ -73,7 +73,7 @@ Install `virtualenvwrapper` with `sudo`.
 
         mkvirtualenv cccs
 
-   NOTE: If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+   **NOTE:** If the `mkvirtualenv` returns a "command not found" error, follow these steps:
    - check that `virtualenvwrapper.sh` is in `/usr/local/bin`; if not, use `locate virtualenvwrapper.sh` and then `ln -s` to the install location
    - use the `source` command to pass the contents of 'virtualenvwrapper.sh'to the Tcl interpreter:
         ~ $ source /usr/local/bin/virtualenvwrapper.sh
@@ -102,21 +102,21 @@ To work with the application without needing to directly invoke 'manage.py':
 
 1. Switch to the virtual environment.
 
-     workon cccs
+        workon cccs
 
 1. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
-    cd cccs_web
-    setvirtualenvproject cccs_web
-    add2virtualenv .
+        cd cccs_web
+        setvirtualenvproject cccs_web
+        add2virtualenv .
    This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
 
 1. Set the default settings module
 
-    (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
+        (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings' >> ~/.virtualenvs/cccs_web/bin/postactivate
    **NOTE:** This command may need editing for your particular set-up. It adds the assignment of the DJANGO_SETTINGS_MODULE to the python module responsible for supplying the django settings.  For the mapping app, use:
 
-    (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings.local' >> ~/.virtualenvs/cccs_web/bin/postactivate
+        (cccs) ~/cccs_web $ echo 'export DJANGO_SETTINGS_MODULE=core.settings.local' >> ~/.virtualenvs/cccs_web/bin/postactivate
 
 1. alias django into your `~/.bashrc` (`alias django='django-admin.py'`)
 
