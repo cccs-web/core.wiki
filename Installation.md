@@ -122,42 +122,49 @@ To work with the application without needing to directly invoke 'manage.py':
 
 ## Set up postgresql
 
-Postgres can be fiddly to set up. Google is your friend.
+   **NOTE** The psql database user (e.g. abadi) must use `md5` rather than peer access for postgres. To enable this, you will likely need to edit `/etc/postgresql/9.3/main/pg_hba.conf`.  Add add a line for `username` and specify md5 access:
+  
+     # TYPE  DATABASE        USER            ADDRESS                 METHOD
+      local   all            abadi                                    md5
+
+   Postgres can be fiddly to set up. Google is your friend.
 
 1. Switch to postgres and add yourself as a super user:
 
         ~ $ sudo -iu postgres
         ~ $ psql -c 'CREATE USER <username> WITH SUPERUSER;'
 
-2. Add the cccs database and user.
+1. Add the `cccs` database and user.
 
          ~ $ psql -c "CREATE USER cccs WITH PASSWORD 'password';"
 
-This is most likely going to be achieved by using a dump of an existing database:
+2. *When creating a database from scratch* (for a 'vanilla' copy of this work environment):
 
-To make the database dump use pg_dump on an existing server with a valid cccs database thus:
+         (abadi)~ $ django createdb
+   Then postgis enable the result:
 
-        ~ $ pg_dump -o -Fc cccs >>> cccs.pg_dump
+         (abadi)~ $ psql abadi
+         abadi=# CREATE EXTENSION postgis;
+         abadi=# CREATE EXTENSION postgis_topology;
 
-Then restore it on the target system thus:
+2. *To restore a dump it on the target system*:
 
         ~ $ pg_restore -d postgres -C cccs.pg_dump
+   **NOTE:** The procss for making the database dump is to use `pg_dump` thus:
 
-Then ensure that the user has full access:
+            ~ $ pg_dump -o -Fc cccs >>> cccs.pg_dump
+   **NOTE**: You may encounter some errors here; especially if you are installing with Ubuntu 14.04. Common ones:
+   * `django.core.exceptions.ImproperlyConfigured: Cannot determine PostGIS version`
+
+   You need to explicitly define your`POSTGIS_VERSION`. If this is the case, and if you are using a `dev.py` or `production.py`, it's recommended that you `cp` your `*.py` module to a new local version for your and keep it out of git.  
+
+1. Ensure that the user has full access:
 
         ~ $ psql -c "GRANT ALL PRIVILEGES ON cccs TO cccs;"
 
-If creating a database from scratch:
+6. Sync the database:
 
-         (cccs_web)~ $ django createdb
-
-Then postgis enable the result:
-
-         (cccs_web)~ $ psql cccs
-         cccs=# CREATE EXTENSION postgis;
-         cccs=# CREATE EXTENSION postgis_topology;
-
-The cccs user must use md5 rather than peer access for postgres. Edit /etc/postgresql/9.3/main/pg_hba.conf and add a line for cccs with md5 access specified.
+        (abadi)~ $ django syncdb
 
 ## Install Nginx and upstart job
 
