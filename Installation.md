@@ -152,7 +152,7 @@ To work with the application without needing to directly invoke 'manage.py':
         ~ $ pg_restore -d postgres -C cccs.pg_dump
    **NOTE:** The procss for making the database dump is to use `pg_dump` thus:
 
-            ~ $ pg_dump -o -Fc cccs >>> cccs.pg_dump
+            ~ $ pg_dump -o -Fc cccs >> cccs.pg_dump
    **NOTE**: You may encounter some errors here; especially if you are installing with Ubuntu 14.04. Common ones:
    * `django.core.exceptions.ImproperlyConfigured: Cannot determine PostGIS version`
 
