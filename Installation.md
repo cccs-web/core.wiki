@@ -125,7 +125,7 @@ To work with the application without needing to directly invoke 'manage.py':
    **NOTE** The psql database user (e.g. abadi) must use `md5` rather than peer access for postgres. To enable this, you will likely need to edit `/etc/postgresql/9.3/main/pg_hba.conf`.  Add add a line for `username` and specify md5 access:
   
      # TYPE  DATABASE        USER            ADDRESS                 METHOD
-      local   all            abadi                                    md5
+      local   all            cccs                                    md5
 
    Postgres can be fiddly to set up. Google is your friend.
 
