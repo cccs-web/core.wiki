@@ -107,8 +107,8 @@ To work with the application without needing to directly invoke 'manage.py':
 1. In the root directory (the working copy clone target), set up the project and add the folder to the path.
 
         cd cccs_web
-        setvirtualenvproject cccs_web
         add2virtualenv .
+        setvirtualenvproject
    This will move you into this directory when you 'workon' the virtualenv in future and it will ensure that python searches for modules in this directory.
 
 1. Set the default settings module
