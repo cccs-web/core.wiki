@@ -153,11 +153,7 @@ To work with the application without needing to directly invoke 'manage.py':
    **NOTE:** The procss for making the database dump is to use `pg_dump` thus:
 
             ~ $ pg_dump -o -Fc cccs >> cccs.pg_dump
-   **NOTE**: You may encounter some errors here; especially if you are installing with Ubuntu 14.04. Common ones:
-   * `django.core.exceptions.ImproperlyConfigured: Cannot determine PostGIS version`
-
-   You need to explicitly define your`POSTGIS_VERSION`. If this is the case, and if you are using a `dev.py` or `production.py`, it's recommended that you `cp` your `*.py` module to a new local version for your and keep it out of git.  
-
+   
 1. Ensure that the user has full access:
 
         ~ $ psql -c "GRANT ALL PRIVILEGES ON cccs TO cccs"
@@ -165,6 +161,10 @@ To work with the application without needing to directly invoke 'manage.py':
 6. Sync the database:
 
         (abadi)~ $ django syncdb
+**NOTE**: You may encounter some errors here; especially if you are installing with Ubuntu 14.04. Common ones:
+   * `django.core.exceptions.ImproperlyConfigured: Cannot determine PostGIS version`
+
+   You need to explicitly define your`POSTGIS_VERSION`. If this is the case, and if you are using a `dev.py` or `production.py`, it's recommended that you `cp` your `*.py` module to a new local version for your and keep it out of git.  
 
 ### Dealing with locale issues
 
