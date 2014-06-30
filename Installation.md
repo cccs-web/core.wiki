@@ -30,8 +30,8 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
     ````
         sudo apt-add-repository ppa:ubuntugis/ppa
         sudo apt-get update
-        sudo apt-get install postgres9.1-postgis
-        sudo apt-get install postgresql-server-dev-9.1
+        sudo apt-get install postgresql-9.3 postgresql-client-9.3 postgresql-contrib-9.3 postgresql-9.3-postgis-2.0
+        sudo apt-get install postgresql-server-dev-9.3
     ````
    * For Ubuntu 14.04*: 
     ````
