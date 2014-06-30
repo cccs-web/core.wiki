@@ -93,8 +93,7 @@ Install `virtualenvwrapper` with `sudo`.
 
 This installs Django, Mezzanine and the other required Python modules.
 
-Obtain a copy of local_settings.py and place it in ~/cccs_web/core.
-
+1. Generate your local copy of `secrets.py` from `cccs.settings.secrets.example.py` and place it in `~/cccs_web/core/settings`. Set its values appropriately for the database you are working with. If creating a local test database where security it not an issue, the values in the  example file may be fine. 
 
 ## Configure the virtual environment
 
