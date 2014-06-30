@@ -6,12 +6,12 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. Install linux packages:
 
-        sudo apt-get install libamd2.2.0 libblas3gf libc6 \
-        libgcc1 libgfortran3 liblapack3gf libumfpack5.4.0 libstdc++6 \
+        sudo apt-get install libblas3gf libc6 \
+        libgcc1 libgfortran3 liblapack3gf libstdc++6 \
         build-essential gfortran libatlas-dev \
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
 
-   **NOTE**: Some of the packages may not load.  Ubuntu 14.04 has trouble with `libamd2.2.0` and `libumfpack5.4.0`.  If that is the case, just remove the offending packages.  It's unlikely that you'll enocounter bugs (and if you do, it's likely you'll know how to fix them). 
+   **NOTE**: You can also try installing `libamd2.2.0` and `libumfpack5.4.0`, which are part of the install process under Ubuntu 12.04.  They aren't currently working with Ubuntu 14.04, but aren't strictly necessary. It's unlikely that you'll encounter bugs without them (and if you do, it's likely you'll know how to fix them). 
 
 3. Fix image libraries
 
