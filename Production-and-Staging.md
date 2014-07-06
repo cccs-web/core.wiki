@@ -2,7 +2,7 @@
 
 Production is the 'live' site that is seen by customers. Its database is our Point of Truth (POT) where pages are updated and other data is expected to persist and be used over time.
 
-Staging is the 'soon to be in production' site that is only seen by developers. Staging exists for testing and review of changes that are ultimately destined for the live site. While we should really only use if for stuff that is 'intended to be moved to production', we are currently free to use it for experimental changes etc. as necessary. If it becomes necessary, we can also create various testing sites for this experimental purposes as needed, keeping staging for its real role: Staging is the place where updates are 'staged' for final acceptance into production.
+Staging is the 'soon to be in production' site that is only seen by developers. Staging exists for testing and review of changes that are ultimately destined for the live site. While we should really only use if for stuff that is 'intended to be moved to production', we are currently free to use it for experimental changes etc. as necessary. If it becomes necessary, we can also create various testing sites for experimental purposes as needed, keeping staging for its real role: Staging is the place where updates are 'staged' for final acceptance into production.
 
 The final staging tests should always include running the code against a new snapshot of the live database to ensure that any database upgrades are working correctly. The data in staging must be considered as transient. If new development supplied data is needed in production, it will be migrated there using fixtures or additional scripts.
 
