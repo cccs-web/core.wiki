@@ -74,16 +74,21 @@ Install `virtualenvwrapper` with `sudo`.
         mkvirtualenv cccs
 
    **NOTE:** If the `mkvirtualenv` returns a "command not found" error, follow these steps:
+
    - check that `virtualenvwrapper.sh` is in `/usr/local/bin`; if not, use `locate virtualenvwrapper.sh` and then `ln -s` to the install location
    - use the `source` command to pass the contents of 'virtualenvwrapper.sh'to the Tcl interpreter:
-        ~ $ source /usr/local/bin/virtualenvwrapper.sh
+
+        `~ $ source /usr/local/bin/virtualenvwrapper.sh`
    - verify that this works by re-running the virtualenv command:
-        ~ $ mkvirtualenv abadi
+
+        `~ $ mkvirtualenv cccs`
    - exit virtualenv and `echo` the `source` command into the local user's `.bashrc`:
-        ~ $ deactivate
-        ~ $ echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc
+
+       ` ~ $ deactivate`
+       ` ~ $ echo 'source /usr/local/bin/virtualenvwrapper.sh' >> .bashrc`
    - verify contents of `.bashrc`
-        ~ $ tail .bashrc
+
+        `~ $ tail .bashrc`
 
 1. Clone the repository and install the requirements
 
