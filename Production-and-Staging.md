@@ -111,7 +111,13 @@ If in doubt, you can just execute the `django collectstatic` command - it will d
 
 #### Sync or migrate the database
 
-If the models have changed or been added to, it may be necessary to sync or migrate the database. `django syncdb` is generally what is needed for development but we're likely to start using South quite soon and then `django migrate` will become the command needed.
+If the models have changed or been added to, it may be necessary to sync or migrate the database. `django syncdb` is generally what is needed for development but we're likely to start using South quite soon and then `django migrate` will become the command needed. The use of django-modeltranslation may mean that there are additional translation fields that also require synchronisation. Thus the full command set (which you can always do to be on the safe side) is:
+```
+django syncdb
+django migrate  # unknown until South is enabled
+django sync_translation_fields
+django update_translation_fields
+```
 
 #### Restart the site service
 
