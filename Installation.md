@@ -212,7 +212,7 @@ Save the file and run `gem install bundler` (you might need sudo).
 Now, from `scss/` folder (the one where Gemfile lives) you can do `bundle install` which will install the gems listed in the `Gemfile` and their dependencies. This will also create a Gemfile.lock file which is the result of installed gems. 
 
 3. In the same `cccs_web/theme/scss/` create a new file named `config.rb` with this content:
-
+````
       # Get the directory that this configuration file exists in
       dir = File.dirname(__FILE__)
 
@@ -230,7 +230,7 @@ Now, from `scss/` folder (the one where Gemfile lives) you can do `bundle instal
       # Compass configurations
       sass_path = dir
       css_path = File.join(dir, "../../static_collected/", "css")
-
+````
 This will setup the necessary Compass information to compile and build Sass to CSS. 
 
 Now we can: 
