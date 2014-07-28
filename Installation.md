@@ -234,11 +234,11 @@ Now, from `scss/` folder (the one where Gemfile lives) you can do `bundle instal
 This will setup the necessary Compass information to compile and build Sass to CSS. 
 
 Now we can: 
-
+````
       compass compile # compiles the scss/ folder into the destination file based on the settings provided in config.rb
       compass watch # watches any changes in the Sass files during the development and automatically overrides the destination files (eg. our app.css)
       compass clean # removes the destination files and .sass-cache/ folder placed in the Sass folder (eg. cccs_web/theme/scss)
-
+````
 At the moment, in config.rb, I've chosen that the Compass compiles the CSS into the `static_collected/` folder because this way I don't have to `django collectstatic` everytime I change something in the Sass files. 
 
 In the HTML template `<header>` a simple `<link>` to the build is enough, loading a single minified css file. 
