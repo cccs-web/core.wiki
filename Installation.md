@@ -204,44 +204,44 @@ In order to get Sass and Compass working we need to have their Ruby gems install
 
 2. In the `cccs_web/theme/scss/` add a file named `Gemfile` pasting this content in: 
 
-`source "https://rubygems.org"`
-
-`gem "sass"`
-`gem "compass"`
+      source "https://rubygems.org
+      gem "sass
+      gem "compass
 
 Save the file and run `gem install bundler` (you might need sudo).
 Now, from `scss/` folder (the one where Gemfile lives) you can do `bundle install` which will install the gems listed in the `Gemfile` and their dependencies. This will also create a Gemfile.lock file which is the result of installed gems. 
 
 3. In the same `cccs_web/theme/scss/` create a new file named `config.rb` with this content:
 
-`# Get the directory that this configuration file exists in`
-`dir = File.dirname(__FILE__)`
+      # Get the directory that this configuration file exists in
+      dir = File.dirname(__FILE__)
 
-`# The output style // :expanded or :nested or :compact or :compressed`
-`output_style = :compressed`
+      # The output style // :expanded or :nested or :compact or :compressed
+      output_style = :compressed
 
-`# Set this to the root of your project when deployed:`
-`# http_path = "/"`
-`css_dir = "../static/css"`
-`sass_dir = ""`
-`images_dir = "../static/imgs"`
-`javascripts_dir = "../static/js"`
-`relative_assets = true`
+      # Set this to the root of your project when deployed:
+      # http_path = "/"
+      css_dir = "../static/css"
+      sass_dir = ""
+      images_dir = "../static/imgs"
+      javascripts_dir = "../static/js"
+      relative_assets = true
 
-`# Compass configurations`
-`sass_path = dir`
-`css_path = File.join(dir, "../../static_collected/", "css")`
+      # Compass configurations
+      sass_path = dir
+      css_path = File.join(dir, "../../static_collected/", "css")
 
 This will setup the necessary Compass information to compile and build Sass to CSS. 
 
 Now we can: 
-`compass compile # compiles the scss/ folder into the destination file based on the settings provided in config.rb`
-`compass watch # watches any changes in the Sass files during the development and automatically overrides the destination files (eg. our app.css)`
-`compass clean # removes the destination files and .sass-cache/ folder placed in the Sass folder (eg. cccs_web/theme/scss)`
+
+      compass compile # compiles the scss/ folder into the destination file based on the settings provided in config.rb
+      compass watch # watches any changes in the Sass files during the development and automatically overrides the destination files (eg. our app.css)
+      compass clean # removes the destination files and .sass-cache/ folder placed in the Sass folder (eg. cccs_web/theme/scss)
 
 At the moment, in config.rb, I've chosen that the Compass compiles the CSS into the `static_collected/` folder because this way I don't have to `django collectstatic` everytime I change something in the Sass files. 
 
-In the HTML template <header> a simple <link> to the build is enough, loading a single minified css file. 
+In the HTML template `<header>` a simple `<link>` to the build is enough, loading a single minified css file. 
 ( there'll be four different css builds: app.css for modern broswers, ie78.css for old Exploders, text.css for text browsers and jsoff.css for the cases when javascript is off )
 
 ### Javascript
