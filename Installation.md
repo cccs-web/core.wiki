@@ -203,11 +203,11 @@ In order to get Sass and Compass working we need to have their Ruby gems install
 1. Make sure you've got Ruby 1.9.3+ 
 
 2. In the `cccs_web/theme/scss/` add a file named `Gemfile` pasting this content in: 
-
+````
       source "https://rubygems.org
       gem "sass
       gem "compass
-
+````
 Save the file and run `gem install bundler` (you might need sudo).
 Now, from `scss/` folder (the one where Gemfile lives) you can do `bundle install` which will install the gems listed in the `Gemfile` and their dependencies. This will also create a Gemfile.lock file which is the result of installed gems. 
 
