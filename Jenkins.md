@@ -5,6 +5,8 @@
 
 You may need to use a different port.
 
+Install the GitHub and Git plugins using the ['Manage Jenkins' > 'Manage Plugins' page](http://jenkins.crossculturalconsult.com/pluginManager/)
+
 ## Use
 [jenkins.crossculturalconsult.com](http://jenkins.crossculturalconsult.com/)
 
