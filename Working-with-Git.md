@@ -16,7 +16,7 @@ Git is a truly excellent tool for managing a collection of files that change ove
 
 There is a lot of over complicated stuff on the web about using this or that branching strategy. It is better to understand what commits and branches are and use them as necessary.
 
-Read this and this. Stay with them. They will help you save time and work more efficiently but they do require a careful read (and possibly a reread). You'll need about half an hour and you may want to experiment (remember you can create a git repo locally just by making a folder, changing to that folder and calling 'git init').
+Read [this](http://git-scm.com/book/en/Git-Branching-What-a-Branch-Is) and [this](http://git-scm.com/book/en/Git-Branching-Basic-Branching-and-Merging). Stay with them. They will help you save time and work more efficiently but they do require a careful read (and possibly a reread). You'll need about half an hour and you may want to experiment (remember you can create a git repo locally just by making a folder, changing to that folder and calling 'git init').
 
 I think in simple terms with branches:
 
