@@ -11,9 +11,9 @@ However, each command can be applied distinctly without risk of damage. The foll
 |collectstatic|Copies all the static files into a special folder so that nginx can quickly serve them.|On nginx fronted services only, apply it if you see any <app>/static/... changes or additions following the pull.|
 |syncdb|Adds any new tables needed for models in <app>/models.py.| Whenever you see models.py file changes.|
 |migrate|Updates any changes made to tables.| Whenever you see models.py file changes (syncdb is being dropped from Django in the 1.7 release so migrate will be the only command needed).|
-|sync_translation_fields|Adds any new required translation fields.|If you've added a language to the settings.LANGUAGES. With caution. I fear that this might screw up.|
-|update_translation_fields|Migrates entries in the default language fields into the default language field.|If you have entries in the default fields that need moving to the correct language - this will probably never happen. With caution. I fear that this might screw up.|
-|remove_translation_fields|Removes existing model translation fields.|If you've removed a language from the settings.LANGUAGES. With caution. I fear that this might screw up|
+|sync_translation_fields|Adds any new required translation fields.|If you've added a language to the settings.LANGUAGES.|
+|update_translation_fields|Migrates entries in the default language fields into the default language field.|If you have entries in the default fields that need moving to the correct language - this will probably never happen.|
+|remove_translation_fields|Removes existing model translation fields.|If you've removed a language from the settings.LANGUAGES.|
 |pip install -r requirements.txt|Adds new python modules to the installation.| **This is the whole command.** If you see the requirements.txt file change|
 
 Once these updates are complete, any processes running the code need to be restarted. If behind nginx, these processes are typically managed via upstart so an appropriate `sudo service user_working copy` will do the trick. If on a development system using runserver, it will probably restart itself; otherwise use ctl-c to kill the existing process and relaunch it. 
