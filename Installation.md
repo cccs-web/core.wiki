@@ -85,6 +85,12 @@ Install `virtualenvwrapper` with `sudo`.
    - verify contents of `.bashrc`
          `~ $ tail .bashrc`
 
+1. Clone our mezzanine fork
+We are using a fork of mezzanine which currently needs to be clones alongside the project.
+```
+git clone https://github.com/cccs-web/mezzanine
+```
+
 1. Clone the repository and install the requirements
 
          workon cccs
