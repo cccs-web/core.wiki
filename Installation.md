@@ -86,6 +86,7 @@ Install `virtualenvwrapper` with `sudo`.
          `~ $ tail .bashrc`
 
 1. Clone our mezzanine fork
+
 We are using a fork of mezzanine which currently needs to be clones alongside the project.
 ```
 git clone https://github.com/cccs-web/mezzanine
