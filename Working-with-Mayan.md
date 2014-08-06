@@ -34,15 +34,15 @@ Bibliography entries included in a .bib file are split by types. The following t
 
 | Entry Type| Description | 
 |----|----|
-| policy	| associated primarily with `manual`|
-| operational guide	| associated primarily with `manual`; sometimes with `book`|
-| evaluation study	| associated primarily with `tech report`|
-| case study	| |
-| loan agreement	| associated primarily with `manual`|
-| project agreement	| associated primarily with `manual`|
-| operational update	| associated primarily with `tech report`|
-| impact assessment	| associated primarily with `tech report`|
-| technical assistance report	| associated primarily with `tech report`|
-| brochure	| associated primarily with `misc`|
-| proposal	| associated primarily with `misc`|
-| terms of reference	| associated primarily with `misc`|
+| `policy`	| associated primarily with `manual`|
+| `operational guide`	| associated primarily with `manual`; sometimes with `book`|
+| `evaluation study`	| associated primarily with `tech report`|
+| `case study`	| |
+| `loan agreement`	| associated primarily with `manual`|
+| `project agreement`	| associated primarily with `manual`|
+| `operational update`	| associated primarily with `tech report`|
+| `impact assessment`	| associated primarily with `tech report`|
+| `technical assistance report`	| associated primarily with `tech report`|
+| `brochure`	| associated primarily with `misc`|
+| `proposal`	| associated primarily with `misc`|
+| `terms of reference`	| associated primarily with `misc`|
