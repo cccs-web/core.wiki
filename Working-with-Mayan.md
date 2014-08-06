@@ -18,7 +18,7 @@ Bibliography entries included in a .bib file are split by types. The following t
 | `article` | An article from a journal or magazine. | author, title, journal, year; | volume, number, pages, month, note, key| |
 | `book` | A book with an explicit publisher. | author/editor, title, publisher, year; | volume/number, series, address, edition, month, note, key | |
 | `booklet` | A work that is printed and bound, but without a named publisher or sponsoring institution. | title;  | fields: author, howpublished, address, month, year, note, key | |
-| `conference` | The same as `inproceedings`. | Included for Scribe compatibility.
+| `conference` | The same as `inproceedings`. | | | Included for Scribe compatibility.|
 | `inbook` | A part of a book, usually untitled. May be a chapter (or section, etc.) and/or a range of pages. | author/editor, title, chapter/pages, publisher, year; | volume/number, series, type, address, edition, month, note, key | |
 | `incollection` |A part of a book having its own title. | author, title, booktitle, publisher, year;  | editor, volume/number, series, type, chapter, pages, address, edition, month, note, key | |
 | `inproceedings` | An article in a conference proceedings. |  author, title, booktitle, year; | editor, volume/number, series, pages, address, month, organization, publisher, note, key | |
