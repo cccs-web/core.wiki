@@ -21,7 +21,7 @@ We create one or more working copies of the project in the user's home directory
 ## Create User
 The username is chosen to reflect the primary name of the service. This will often be a simple abbreviation of the domain name.
 
-Add the user using `adduser <username>`. Default everything.
+Add the user using `adduser <username>`. Default everything except the password.
 
 ### Create the user keys
 The user requires an identity to use for the deployment key used to obtain the working copies from git.
