@@ -5,7 +5,7 @@ This assumes that the server is [[installed | Installation]]. There is some over
 
 > **note**: In order to keep everything tidy in the repository, there is a top level folder called deploy which contains the specific deployment files for a given deployment. These are the nginx configuration file, the upstart job file, a (shared) gunicorn configuration file and the demon script used to launch gunicorn from the upstart job.
 
-> One day I'll probably combine the demon script with the upstart job but upstart jobs are notoriously difficult to debug so I've separated them for the time being so that the upstart job can be kept as simple as possible.
+> One day I'll probably combine the demon script with the upstart job but upstart jobs are notoriously difficult to debug so I've separated them for the time being to keep the upstart job as simple as possible.
 
 > On another day I hope to create a fabric script so that there can be a single set of 'template' deploy files that are populated using django settings
 
