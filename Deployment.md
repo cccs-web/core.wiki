@@ -3,9 +3,8 @@ Deployment covers the specific action of setting a site up that uses our Django 
 
 This assumes that the server is [[installed | Installation]]. There is some overlap between the installation instructions which include details for a local installation and these deployment notes.
 
-In order to keep everything tidy in the repository, there is typically a top level folder called deploy which will contain the specific deployment files for a given deployment. These will be the nginx configuration file, the upstart job file, a gunicorn configuration file and the demon script used to launch gunicorn from the upstart job.
-
-> **note**: One day I'll probably combine the demon script with the upstart job but upstart jobs are notoriously difficult to debug so I've separated them for the time being so that the upstart job can be kept as simple as possible.
+> **note**: In order to keep everything tidy in the repository, there is a top level folder called deploy which will contain the specific deployment files for a given deployment. These will be the nginx configuration file, the upstart job file, a gunicorn configuration file and the demon script used to launch gunicorn from the upstart job.
+> One day I'll probably combine the demon script with the upstart job but upstart jobs are notoriously difficult to debug so I've separated them for the time being so that the upstart job can be kept as simple as possible.
 
 # Outline
 We create a user that can pull the code from the repository and that will have the necessary access rights to run the service (but no more).
