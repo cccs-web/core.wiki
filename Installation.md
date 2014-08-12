@@ -1,4 +1,4 @@
-These instructions are for Ubuntu 12.04 LTS although we've also managed to get things up and running on 14.04 LTS.
+These instructions are for Ubuntu 14.04 LTS.
 
 ## Set up the server environment
 
@@ -6,12 +6,11 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
 
 1. Install linux packages:
 
-        sudo apt-get install libblas3gf libc6 \
+        sudo apt-get install libblas3gf libc6 libamd2.3.1 libumfpack5.6.2 \
         libgcc1 libgfortran3 liblapack3gf libstdc++6 \
-        build-essential gfortran libatlas-dev \
+        build-essential gfortran libatlas-dev libjpeg-dev libfreetype6-dev\
         python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
 
-   **NOTE**: You can also try installing `libamd2.2.0` and `libumfpack5.4.0`, which are part of the install process under Ubuntu 12.04.  They aren't currently working with Ubuntu 14.04, but aren't strictly necessary. It's unlikely that you'll encounter bugs without them (and if you do, it's likely you'll know how to fix them). 
 
 3. Fix image libraries
 
@@ -20,6 +19,8 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
         sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib
         sudo ln -s /usr/lib/x86_64-linux-gnu/libfreetype.so /usr/lib
         sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib
+
+> **Note:** Make sure these links are valid if you are installing into a new version of Ubuntu (other than 14.04)
 
 1. Install the geospatial libraries
 
@@ -35,8 +36,6 @@ These instructions are for Ubuntu 12.04 LTS although we've also managed to get t
     ````
    * For Ubuntu 14.04*: 
     ````
-        sudo apt-add-repository ppa:ubuntugis/ppa
-        sudo apt-get update
         sudo apt-get install postgresql-9.3-postgis-2.1
         sudo apt-get install postgresql-server-dev-9.3
     ````
