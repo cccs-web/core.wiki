@@ -37,7 +37,7 @@ Staging is currently manually deployed so you'd then assign the relevant issue t
 
 It is then out of your hands...
 
-The dev responsible for staging will deploy staging (with your fix and possibly a bunch of others). If staging is approved by management, it will then be merged into master and deployed to the live site.
+The dev responsible for staging (currently @pwhipp) will deploy staging (with your fix and possibly a bunch of others). If staging is approved by management, it will then be merged into master and deployed to the live site.
 
 Both staging and ci use snapshots of the live database. These snapshots are updated whenever the sites are redeployed so that any data model changes and migrations are tested.
 
