@@ -30,10 +30,18 @@ Other than that, make branches for whatever is convenient. If you want branch hi
 
 Once production becomes live and changes less frequently, we might tag the production builds but with just one target website, this is generally overkill. The current commit on the production working copy is our tag - the only advantage of creating a named tag is that we can easily go back to that tagged state if necessary.
 
-## Working with Labels
+## GitHub Labels
 
 | Label | Meaning |
 |-------|---------|
 | bug | |
 | data | |
-| duplicate| |
+| duplicate | |
+| enhancement | |
+| help wanted | |
+| high priority | |
+| invalid | |
+| low priority | |
+| question | |
+| urgent | |
+| wontfix | |
