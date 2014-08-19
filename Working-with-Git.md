@@ -29,3 +29,11 @@ If there are release fixes or updates, branch from the tag (a tag is just a labe
 Other than that, make branches for whatever is convenient. If you want branch history (e.g. to identify a set of commits as relating to each other) be sure not to fast forward back int master (use git merge --no-ff ...) so that the branch knowledge is retained. If that makes no sense to you, go back and read the above guides again ;)
 
 Once production becomes live and changes less frequently, we might tag the production builds but with just one target website, this is generally overkill. The current commit on the production working copy is our tag - the only advantage of creating a named tag is that we can easily go back to that tagged state if necessary.
+
+## Working with Labels
+
+| Label | Meaning |
+|-------|---------|
+| bug | |
+| data | |
+| duplicate| |
