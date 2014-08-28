@@ -1,6 +1,6 @@
 Django applications allow overriding templates and static files via `settings.INSTALLED_APPS` (as located within e.g. `~/core/settings/includes/common.py`). 
 
-To determine exactly what file corresponds to a static file name, it may be necessary to use the shell:
+To determine exactly what file corresponds to a static file name, it may be necessary to use `django shell`:
 
 ```
 In [1]: from django.contrib.staticfiles import finders
