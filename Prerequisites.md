@@ -14,4 +14,4 @@ These links may help:
 
 For Python and Django, it is important to work through the tutorials so that the knowledge sticks. Learning by doing is the only effective method. I would eschew the online 'try it' stuff and use your Ubuntu environment - you can simply type 'python' and hit enter for an interactive shell.
 
-Both tutorials can be completed in a few hours. Create a Git repository and a virtualenv within which you can do the tutorials.
+Create a Git repository and a virtualenv within which you can do the tutorials.
