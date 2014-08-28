@@ -1,6 +1,6 @@
-Django applications allow overriding templates and static files via settings.INSTALLED_APPS.
+Django applications allow overriding templates and static files via `settings.INSTALLED_APPS` (as located within e.g. `~/core/settings/includes/common.py`). 
 
-This can become confusing and it may be necessary to use the shell to determine exactly what file corresponds static file name:
+To determine exactly what file corresponds to a static file name, it may be necessary to use the shell:
 
 ```
 In [1]: from django.contrib.staticfiles import finders
@@ -9,9 +9,9 @@ In [2]: finders.find('css/custom.css')
 Out[2]: u'/home/paul/wk/cccs/core/theme/static/css/custom.css'
 ```
 
-Finding the source template file is a little trickier because there may be more than one: It is best to use the django_debug_toolbar to see what templates have contributed to any given page.
+Finding the source template file is a little trickier because there may be more than one. It is best to use the django_debug_toolbar to see what templates have contributed to any given page.
 
-To keep things reasonably simple, we have a 'special' app in cccs called (theme)[https://github.com/cccs-web/core/tree/master/theme]. This app is used to override the presentation templates and static files supplied by other apps (such as mezzanine) in order to change them as needed to match our theme (hence the name).
+In terms of site design for 'cccs', we are attempting to keep things reasonably simple by defining a 'special' called (theme)[https://github.com/cccs-web/core/tree/master/theme]. This app is used to override the presentation templates and static files supplied by other apps (such as mezzanine) in order customize our theme (hence the name).
 
 To override any static file or template, a static or template file with exactly the same relative path and name must be added to the theme app (there are plenty of examples there already if this is unclear).
 
