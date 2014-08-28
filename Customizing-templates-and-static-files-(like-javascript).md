@@ -13,6 +13,6 @@ Finding the source template file is a little trickier because there may be more 
 
 In terms of site design for 'cccs', we are attempting to keep things reasonably simple by defining a 'special' called (theme)[https://github.com/cccs-web/core/tree/master/theme]. This app is used to override the presentation templates and static files supplied by other apps (such as mezzanine) in order customize our theme (hence the name).
 
-To override any static file or template, a static or template file with exactly the same relative path and name must be added to the theme app (there are plenty of examples there already if this is unclear).
+To override any static file or template, one must create a corresponding static or template file in the `theme` app with exactly the same relative path and name (there are plenty of examples there already if this is unclear).
 
 The theme app is really all about front end presentation.
