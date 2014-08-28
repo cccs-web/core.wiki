@@ -1,4 +1,4 @@
-Any Django application has the option to override templates and static files that occur in apps that follow it in the settings.INSTALLED_APPS.
+Django applications allow overriding templates and static files via settings.INSTALLED_APPS.
 
 This can become confusing and it may be necessary to use the shell to determine exactly what file corresponds static file name:
 
