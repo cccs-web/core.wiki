@@ -21,6 +21,16 @@ Understand what commits and branches are and use them as necessary.
 
 ### Commits
 
+http://git-scm.com/book/en/Git-Basics-Viewing-the-Commit-History
+
+
+To see a history of commits, run `git log`.
+
+Explore `git log` flags.  For example, `-p` shows the diff introduced in each commit; `-2` limits the output to only the last two entries.
+
+Sometimes it's easier to review changes on the word level rather than on the line level. There is a --word-diff option available in Git, that you can append to the git log -p command to get word diff instead of normal line by line diff. Word diff format is quite useless when applied to source code, but it comes in handy when applied to large text files, like books or your dissertation.
+
+
 ### Branches 
 
 Good references for learning about branches are [the git-scm branching overview](http://git-scm.com/book/en/Git-Branching-What-a-Branch-Is) and [detailed discussion of branching and merging](http://git-scm.com/book/en/Git-Branching-Basic-Branching-and-Merging). Use them. A half-hour read will help you save time and work more efficiently. To get the most out of the references, experiment.
