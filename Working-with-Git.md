@@ -10,7 +10,7 @@
 - cloned 'production' repo using `git clone git://github.com/cccs-web/core.git`
   - Success.
 
-## Additional Notes Regarding Git Usag
+## Additional Notes Regarding Git Usage
 
 ### Initializing a Git folder
 
