@@ -6,3 +6,7 @@ A [cccsmap app](/cccs-web/core/tree/master/cccsmap) has been added which provide
 
 Currently the data is served as an entire point set [here](http://production.crossculturalconsult.com/maps/villages/) and there is a test map available [here](http://production.crossculturalconsult.com/maps/test/).
 
+
+## RESOURCES:
+
+http://manual.linfiniti.com/en/
