@@ -10,19 +10,26 @@
 - cloned 'production' repo using `git clone git://github.com/cccs-web/core.git`
   - Success.
 
-## Additional Notes Regarding Git Usage from Paul
+## Additional Notes Regarding Git Usag
 
-Git is a truly excellent tool for managing a collection of files that change over time.
+### Initializing a Git folder
 
-There is a lot of over complicated stuff on the web about using this or that branching strategy. It is better to understand what commits and branches are and use them as necessary.
+Create a git repo locally just by making a folder, `cd` into it and execute  `git init`.
 
-Read [this](http://git-scm.com/book/en/Git-Branching-What-a-Branch-Is) and [this](http://git-scm.com/book/en/Git-Branching-Basic-Branching-and-Merging). Stay with them. They will help you save time and work more efficiently but they do require a careful read (and possibly a reread). You'll need about half an hour and you may want to experiment (remember you can create a git repo locally just by making a folder, changing to that folder and calling 'git init').
 
-I think in simple terms with branches:
+Understand what commits and branches are and use them as necessary.
+
+### Commits
+
+### Branches 
+
+Good references for learning about branches are [the git-scm branching overview](http://git-scm.com/book/en/Git-Branching-What-a-Branch-Is) and [detailed discussion of branching and merging](http://git-scm.com/book/en/Git-Branching-Basic-Branching-and-Merging). Use them. A half-hour read will help you save time and work more efficiently. To get the most out of the references, experiment.
+
+There is a lot of over complicated stuff on the web about using this or that branching strategy, but think in simple terms:
 
 There is a master branch which should be the main-line of development. It should aim to be stable at all times and its head is always the 'latest stable build'.
 
-If there is a release, create a tag for it.
+If there is a 'release', create a tag for it.
 
 If there are release fixes or updates, branch from the tag (a tag is just a label for a commit).
 
