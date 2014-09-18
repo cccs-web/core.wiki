@@ -70,10 +70,10 @@ Staging uses a snapshot of the cccs database placed in cccs_staging. To update t
 ```
 ~ $ psql -c 'CREATE DATABASE cccs_staging WITH TEMPLATE cccs OWNER cccs;'
 CREATE DATABASE
-~ $ sudo -iu webcore
-(staging)webcore:~/staging $ django sync_translation_fields
+~ $ sudo -iu cccs
+(staging)cccs:~/staging $ django sync_translation_fields
 ...(say yes to everything...
-(staging)webcore:~/staging $ django update_translation_fields
+(staging)cccs:~/staging $ django update_translation_fields
 ...
 ```
 
