@@ -16,3 +16,9 @@ In terms of site design for 'cccs', we are attempting to keep things reasonably 
 To override any static file or template, one must create a corresponding static or template file in the `theme` app with exactly the same relative path and name (there are plenty of examples there already if this is unclear).
 
 The theme app is really all about front end presentation.
+
+### Additional Resources:
+
+* https://docs.djangoproject.com/en/dev/topics/templates/
+* https://openhatch.org/wiki/Django_for_Designers
+* http://tutorial.djangogirls.org/template_extending/README.html
