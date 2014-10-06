@@ -1,7 +1,9 @@
-The abadi deployment uses multiple repositories so is a little complex. Ultimately I should probably have set this up using git submodules but what is here works fine.
+CCCS client project deployments use multiple repositories, making the set-up a little complex.
 
-1. Add the abadi user
-1. Ensure it has a .ssh folder and appropriate deploy key (which needs to be in each required repo)
+In retrospect, we probably should have used git submodules, but what is here works fine.
+
+1. Add the client project user
+1. Ensure the user has a .ssh folder and appropriate deploy key (which needs to be in each required repo)
 
 ## Set up the database
 
