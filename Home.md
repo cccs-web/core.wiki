@@ -10,9 +10,9 @@ This site is intended for developers. For those seeking information about [CCCS]
 
 - [[List of tools utilised by this application | Framework Components]]
 
-- [[Installation notes | Installation]]
+- [[Installation notes | Installation-and-Basic-Setup]]
 
-- [[Production and Staging]]
+- [[Production and Staging | Configuring-Production-and-Staging]]
 
 - [[Mapping | Mapping]]
 
