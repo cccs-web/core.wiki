@@ -1,4 +1,3 @@
-
 ## CCCS Bibliographic Reference & Provenience Data
 <table>
 <tr>
@@ -140,7 +139,7 @@
 <td>Abstract</td><td></td>
 </tr>
 <tr>
-<td>Biblographic Annotation</td><td>maps to BibTex `annote`; an annotation for annotated bibliography styles (not typical)</td>
+<td>Bibliographic Annotation</td><td>maps to BibTex `annote`; an annotation for annotated bibliography styles (not typical)</td>
 </tr>
 </table>
 
