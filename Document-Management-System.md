@@ -1,4 +1,3 @@
-
 ## CCCS Bibliographic Reference & Provenience Data
 
 | Metadata Input Field | Notes|
