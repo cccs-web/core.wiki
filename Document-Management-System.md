@@ -1,58 +1,155 @@
-## CCCS Bibliographic Reference & Provenience Data
 
-| Metadata Input Field | Notes|
-|---|---|
-|**URL**| maps to BibTex `url`; the WWW address |
-|**URL-alt**||
-|||
-|**CCCS folder - orig**||
-|**sub-folder - orig**||
-|||
-|**original file name**||
-|**original file name -alt**||
-|**revised file name**||
-|||
-|**BIBTEX entry type**||
-|||
-|**CCCS entry type**||
-|**attribute tag**||
-|||
-|**Country / Countries**||
-|**Region(s)**||
-|||
-|**Year**|maps to BibTex `year`; the year of publication (or, if unpublished, the year of creation)|
-|||
-|**Author(s)**|maps to BibTex `author`; the name(s) of the author(s) (in the case of more than one author, separated by and) QUESTION: How does BibTex handle multiple authors? How to distinguish between multiple authors|
-|**Editor(s)**|maps to BibTex `editor`; the name(s) of the editor(s) |
-|||
-|**Book Title**|maps to BibTex `booktitle` the title of the book, if only part of it is being cited; (NOTE: would need to be either 'book' or 'journal'); |
-|**Book Chapter**|maps to BibTex `chapter` the chapter number|
-|||
-|**Article Title**|maps to BibTex `title`; the title of the work |
-|**Journal / Publication**|maps to BibTex `journal`; the journal or magazine the work was published in|
-|**Volume**|maps to BibTex `volume` the volume of a journal or multi-volume book |
-|**Issue**|maps to BibTex `number`; the "(issue) number" of a journal, magazine, or tech-report, if applicable. (Most publications have a "volume", but no "number" field.) |
-|**Pages**|maps to BibTex `pages`; page numbers, separated either by commas or double-hyphens. |
-|**Series**|maps to BibTex `series`; the series of books the book was published in (e.g. "The Hardy Boys" or "Lecture Notes in Computer Science")|
-||maps to BibTex `crossref`; the key of the cross-referenced entry|
-|**Language**||
-|||
-|**Publishing Agency**|maps to BibTex `institution`; the institution that was involved in the publishing, but not necessarily the publisher|
-|**Publishing House**|maps to BibTex `publisher`; the publisher's name |
-|**Publisher's City** |maps to BibTex `; publisher's address (usually just the city, but can be the full address for lesser-known publishers)|
-|**Publisher's Address**|maps to BibTex ` (**NOTE**: relationship may need to be re-evaluated); |
-|||
-|**Doc ID#**||
-|||
-|**ISSN / ISBN**||
-|||
-|**Abstract**||
-|**Bibliographic Annotation**|maps to BibTex `annote`; an annotation for annotated bibliography styles (not typical)|
+## CCCS Bibliographic Reference & Provenience Data
+<table>
+<tr>
+<td width="20%"> URL </td>
+<td> maps to BibTex `url`; the WWW address</td>
+</tr>
+<tr>
+<td>URL-alt</td>
+<td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td> CCCS folder - orig</td><td></td>
+</tr>
+<tr>
+<td>sub-folder - orig</td>
+<td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>original file name</td><td></td>
+</tr>
+<tr>
+<td>original file name -alt</td><td></td>
+</tr>
+<tr>
+<td>revised file name</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>BIBTEX entry type</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>CCCS entry type</td><td></td>
+</tr>
+<tr>
+<td>attribute tag</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Country / Countries</td><td></td>
+</tr>
+<tr>
+<td>Region(s)</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Year</td><td>maps to BibTex `year`; the year of publication (or, if unpublished, the year of creation)</td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Author(s)</td><td>maps to BibTex `author`; the name(s) of the author(s) (in the case of more than one author, separated by and) QUESTION: How does BibTex handle multiple authors? How to distinguish between multiple authors</td>
+</tr>
+<tr>
+<td>Editor(s)</td><td>maps to BibTex `editor`; the name(s) of the editor(s)</td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Book Title</td><td>maps to BibTex `booktitle` the title of the book, if only part of it is being cited; (NOTE: would need to be either 'book' or 'journal')</td>
+</tr>
+<tr>
+<td>Book Chapter</td><td>maps to BibTex `chapter` the chapter number</td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Article Title</td><td>maps to BibTex `title`; the title of the work</td>
+</tr>
+<tr>
+<td>Journal / Publication</td><td>maps to BibTex `journal`; the journal or magazine the work was published in</td>
+</tr>
+<tr>
+<td>Vol</td><td>maps to BibTex `volume` the volume of a journal or multi-volume book</td>
+</tr>
+<tr>
+<td>Issue</td><td>maps to BibTex `number`; the "(issue) number" of a journal, magazine, or tech-report, if applicable. (Most publications have a "volume", but no "number" field.)</td>
+</tr>
+<tr>
+<td>Pages</td><td>maps to BibTex `pages`; page numbers, separated either by commas or double-hyphens.</td>
+</tr>
+<tr>
+<td>Series</td><td>maps to BibTex `series`; the series of books the book was published in (e.g. "The Hardy Boys" or "Lecture Notes in Computer Science")</td>
+</tr>
+<tr>
+<td></td><td>maps to BibTex `crossref`; the key of the cross-referenced entry</td>
+</tr>
+<tr>
+<td>Language</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Publishing Agency</td><td>maps to BibTex `institution`; the institution that was involved in the publishing, but not necessarily the publisher</td>
+</tr>
+<tr>
+<td>Publishing House</td><td>maps to BibTex `publisher`; the publisher's name </td>
+</tr>
+<tr>
+<td>Publisher's City </td><td>maps to BibTex `; publisher's address (usually just the city, but can be the full address for lesser-known publishers)</td>
+</tr>
+<tr>
+<td>Publisher's Address</td><td>maps to BibTex ` (**NOTE**: relationship may need to be re-evaluated);</td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Doc ID#</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>ISSN / ISBN</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
+<td>Abstract</td><td></td>
+</tr>
+<tr>
+<td>Biblographic Annotation</td><td>maps to BibTex `annote`; an annotation for annotated bibliography styles (not typical)</td>
+</tr>
+</table>
 
 ## CCCS Review and Analysis Data
-
-|Reviewer Notes|maps to BibTex `note`; miscellaneous extra information |
-
+<table>
+<tr>
+<td width="20%">Reviewer Notes</td><td>maps to BibTex `note`; miscellaneous extra information</td>
+</tr>
+</table>
 
 ## Currently Non-Utilized BibTex Data Field Values
 
@@ -93,8 +190,11 @@ CCCS isn't currently referencing articles with these values, but we would like t
 
 
 ## CCCS Entry Types
-
-| type | the field overriding the default type of publication (e.g. "Research Note" for techreport, "{PhD} dissertation" for phdthesis, "Section" for inbook/incollection) |
+<table>
+<tr>
+<td width="20%">type</td><td>the field overriding the default type of publication (e.g. "Research Note" for techreport, "{PhD} dissertation" for phdthesis, "Section" for inbook/incollection)</td>
+</tr>
+</table>
 
 | VALUE | DESCRIPTION |
 |---|---|
@@ -110,3 +210,5 @@ CCCS isn't currently referencing articles with these values, but we would like t
 | brochure | associated primarily with 'misc' |
 | proposal | associated primarily with 'misc' |
 | terms of reference | associated primarily with 'misc' |
+
+
