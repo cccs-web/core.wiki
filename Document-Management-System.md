@@ -1,3 +1,6 @@
+**PLEASE NOTE** : A working file of these tables in available on [Google Drive](https://docs.google.com/a/crossculturalconsult.com/spreadsheets/d/1CI3RIp-CbQcVJ32JwRGfL1_VpPDQa4SISH7Zj3aeLSo/edit?usp=sharing)
+
+
 ## CCCS Bibliographic Reference & Provenience Data
 <table>
 <tr>
