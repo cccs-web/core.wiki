@@ -2,6 +2,9 @@
 
 
 ## CCCS Bibliographic Reference & Provenience Data
+
+### Provenience Data
+
 <table>
 <tr>
 <td width="20%"> URL </td>
@@ -60,6 +63,11 @@
 <tr>
 <td></td><td></td>
 </tr>
+</table>
+
+### Bibliographic Data
+
+<table>
 <tr>
 <td>Year</td><td>maps to BibTex `year`; the year of publication (or, if unpublished, the year of creation)</td>
 </tr>
