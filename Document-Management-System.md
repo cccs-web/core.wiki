@@ -39,21 +39,11 @@
 <tr>
 <td></td><td></td>
 </tr>
-<tr>
-<td>BIBTEX entry type</td><td></td>
-</tr>
-<tr>
-<td></td><td></td>
-</tr>
-<tr>
-<td>CCCS entry type</td><td></td>
-</tr>
-<tr>
-<td>attribute tag</td><td></td>
-</tr>
-<tr>
-<td></td><td></td>
-</tr>
+</table>
+
+### Locational Data
+
+<table>
 <tr>
 <td>Country / Countries</td><td></td>
 </tr>
@@ -68,6 +58,15 @@
 ### Bibliographic Data
 
 <table>
+<tr>
+<td>BIBTEX entry type</td><td></td>
+</tr>
+<tr>
+<td>CCCS entry type</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
 <tr>
 <td>Year</td><td>maps to BibTex `year`; the year of publication (or, if unpublished, the year of creation)</td>
 </tr>
@@ -157,6 +156,12 @@
 ## CCCS Review and Analysis Data
 <table>
 <tr>
+<td>attribute tag</td><td></td>
+</tr>
+<tr>
+<td></td><td></td>
+</tr>
+<tr>
 <td width="20%">Reviewer Notes</td><td>maps to BibTex `note`; miscellaneous extra information</td>
 </tr>
 </table>
@@ -220,5 +225,4 @@ CCCS isn't currently referencing articles with these values, but we would like t
 | brochure | associated primarily with 'misc' |
 | proposal | associated primarily with 'misc' |
 | terms of reference | associated primarily with 'misc' |
-
 
