@@ -53,3 +53,28 @@ Configuration will then be saved as a plain text in `~/.s3cfg`.
 ### Mounting S3 to your file system
 
 http://cloud-engineering.forthscale.com/2011/04/mounting-s3-as-file-system-on-linux.html
+
+### Configuring AWS users and giving them access to S3
+
+In order to access S3 resources securely, we use AWS users who are granted access through their policies so that they can read and write to appropriate buckets. The credentials for these users are stored in secret.py files associated with the relevant Django settings to ensure that the credential information is kept secret.
+
+The policies are kept as simple as possible, so for example the cccs-docs user set up to access the cccs S3 document repository on behalf of the cccs production website has the following policy:
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:*"],
+      "Resource": [
+        "arn:aws:s3:::cccs-docs",
+        "arn:aws:s3:::cccs-docs/*"
+      ]
+    }
+  ]
+}
+```
+
+This policy grants the duly authenticated cccs-docs user the ability to carry out all s3 operations on the cccs-docs bucket and its contents.
+
+The visibility of this policy here in no way affects security. Full details on modifying the policies as necessary are available (here)[http://docs.aws.amazon.com/IAM/latest/UserGuide/policy-reference.html].
