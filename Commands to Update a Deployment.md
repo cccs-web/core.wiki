@@ -16,4 +16,18 @@ However, each command can be applied distinctly without risk of damage. The foll
 |remove_translation_fields|Removes existing model translation fields.|If you've removed a language from the settings.LANGUAGES.|
 |pip install -r requirements.txt|Adds new python modules to the installation.| **This is the whole command.** If you see the requirements.txt file change|
 
-Once these updates are complete, any processes running the code need to be restarted. If behind nginx, these processes are typically managed via upstart so an appropriate `sudo service user_working copy` will do the trick. If on a development system using runserver, it will probably restart itself; otherwise use ctl-c to kill the existing process and relaunch it. 
+Once these updates are complete, any processes running the code need to be restarted. If behind nginx, these processes are typically managed via upstart so an appropriate `sudo service <user>_<venvname> copy` will do the trick. If on a development system using runserver, it will probably restart itself; otherwise use ctl-c to kill the existing process and relaunch it. 
+
+## Updating dependent modules
+Sometimes a dependent module may not have version information in the requirements.txt (e.g. docmeta or another cccs module). This is technically incorrect because the requirements.txt is supposed to be a **concrete** list specifying versions but it is expedient.
+
+In such cases in may be necessary to uninstall and reinstall the relevant package (upgrading may result in other undesirable upgrades). For example:
+```
+(production)abadi:~/production $ pip uninstall docmeta
+Uninstalling docmeta:
+  /home/abadi/.virtualenvs/production/lib/python2.7/site-packages/docmeta.egg-link
+Proceed (y/n)? y
+  Successfully uninstalled docmeta
+(production)abadi:~/production $ pip install -r requirements.txt 
+...
+```
