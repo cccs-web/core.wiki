@@ -10,7 +10,7 @@ A subproject is designed to be used within other projects. Therefore we set it u
 | ------ | ---------------------- |
 | From requirements.txt | This is the default and is why this method is nice and simple. Unless you are directly concerned with the subproject, you no longer need to worry about it |
 | `python setup.py develop` | This is where you are working on both the subproject and on the main project. With this installation, the egg in the main project links to the actual files in the subproject so it tracks changes as you make them. |
-| ?? updating ?? | If a subproject has been updated and the main project needs to use the changes, this method will update the virtual environment to the newest version of the subproject. It is possible to choose to update to a particular version of the subproject too but I'm not going into that here. |
+| `pip uninstall subproject ; pip install -r requirements.txt` | This will upgrade the subproject to the latest version specified in the requirements.txt file. Unfortunately, there is a bug in pip such that, unless the version number of the subproject has changed (in setup.py), the new commit entry will be ignored. Therefore you have to first uninstall the relevant egg with eg `pip uninstall docmeta` before calling `pip install -r requirements.txt. |
 
 ## Setting up the subproject
 
@@ -31,6 +31,3 @@ This line should not generally be used in a requirements.txt because the require
 ```
 
 It is now specifying a specific commit (or tag) making it a concrete requirement. This removes the risk of an incompatible subproject change accidentally breaking the main project. It also allows the 'release' of a new subproject commit to the main project by changing the main project requirements.txt file appropriately.
-
-Unfortunately, there is a bug in pip such that, unless the version number of the subproject has changed (in setup.py), the new commit entry will be ignored. Therefore you have to first uninstall the relevant egg with eg `pip uninstall docmeta` before calling `pip install -r requirements.txt`
-
