@@ -8,8 +8,9 @@ These instructions are for Ubuntu 14.04 LTS.
 
         sudo apt-get install libblas3gf libc6 libamd2.3.1 libumfpack5.6.2 \
         libgcc1 libgfortran3 liblapack3gf libstdc++6 \
-        build-essential gfortran libatlas-dev libjpeg-dev libfreetype6-dev\
-        python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev
+        build-essential gfortran libatlas-dev libjpeg-dev libfreetype6-dev \
+        python python-all-dev gcc g++ libblas-dev liblapack-dev libevent-dev \
+        libxml-dev libxslt-dev
 
 
 3. Fix image libraries
