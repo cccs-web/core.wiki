@@ -91,9 +91,7 @@ If the input or output format is not specified explicitly, pandoc  will attempt 
 
 will convert hello.txt from markdown to LaTeX.  If no  output  file  is specified  (so  that  output  goes  to stdout), or if the output file's extension is unknown, the output format will default to  HTML.   If  no input  file  is  specified  (so that input comes from stdin), or if the input files' extensions are unknown, the input format will  be  assumed to be markdown unless explicitly specified.
 
-Pandoc uses the UTF-8 character encoding for both input and output.  If
-your local character encoding is not UTF-8, you should pipe  input  and
-utput through iconv:
+Pandoc uses the UTF-8 character encoding for both input and output.  If your local character encoding is not UTF-8, you should pipe  input  and utput through iconv:
 
         iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
 
@@ -103,11 +101,10 @@ utput through iconv:
 `pandoc test1.md -f markdown -t html -s -o test1.html`
 
 
-#### Options
+#### General Options
 
 The following 'General Options' should cover most use cases. A more comprehensive list of options is available via the [pandoc 'User's Guide'](http://johnmacfarlane.net/pandoc/README.html)
 
-**General Options**
 
 `-f FORMAT, -r FORMAT, --from=FORMAT, --read=FORMAT`
 
