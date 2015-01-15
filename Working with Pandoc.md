@@ -9,6 +9,7 @@
 
 For more information, check out the [pandoc project website](http://pandoc.org/).
 
+
 ## Installing pandoc
 
 Installing pandoc is straightforward:
@@ -32,8 +33,35 @@ For 64-bit Debian and Ubuntu, pandoc provides package installer via their [downl
 
 For PDF output, you’ll need LaTeX. Pandoc recommends installing [TeX Live](http://www.tug.org/texlive/)
 
----
-
-NOTE: This information is adapted from [pandoc's installation instructions](http://pandoc.org/installing.html).
 
 ## Using pandoc
+
+**PLEASE NOTE** : This section is intended as a 'quick-and-dirty' CCCS reference for using pandoc to implement a few of the basic conversions that we run most often. The [pandoc website](http://pandoc.org/) provides comprehensive usage instructions and examples, including a great ['Getting Started'](http://johnmacfarlane.net/pandoc/getting-started.html) page to help users who are not familiar with command line operations to understand how to navigate around your file system and to execute basic pandoc commands.  Their ['User's Guide'](http://johnmacfarlane.net/pandoc/README.html) elaborates detailed usage information and instructions.  Please refer to the official pandoc documentation if you wish to run  specific (or complicated) conversions that are not addressed here.
+
+### Understanding and Implementing Basic Conversion Operations
+
+#### Accessing the command line
+
+Pandoc is a [command-line](http://en.wikipedia.org/wiki/Command-line_interface) tool; there is no [graphical user interface](http://en.wikipedia.org/wiki/Graphical_user_interface). In other words, to use pandoc, you need to work through a [terminal interface](http://en.wikipedia.org/wiki/Command-line_interface) [or ['virtual console'](http://en.wikipedia.org/wiki/Virtual_console)].
+
+**Deploying the terminal in Windows:**
+
+Windows users can use either the classic command prompt or the more modern PowerShell terminal. If you use Windows in desktop mode, you can access the your terminal by typing either `cmd` or `powershell` into the Start menu's 'search' tool and double click the application icon to run it.
+
+**Deploying the terminal in Mac OSX:**
+
+On OS X, the 'Terminal' application can be found in `/Applications/Utilities`. You can access the terminal via the 'Finder' window, navigating first to 'Applications' and then to 'Utilities'. Once again, double click the 'Terminal' icon to run it.
+
+**Deploying the terminal in Linux:**
+
+Most Linux users will be comfortable launching the terminal application. For those who are not, accessing your terminal will vary according to your distro. Usually, you can launch it using key command such as `ctrl+alt+t` (or something close to it). To find the terminal via your GUI, try clicking the 'start' icon for your distro and entering `terminal` into the field.
+
+#### Basic operations
+
+Working with pandoc is accomplished by entering commands into the terminal. To start, let’s verify that pandoc is installed by issuing the following command:
+
+`pandoc --version`
+
+and hit enter. You should see a message telling you which version of pandoc is installed, and giving you some additional information.
+
+
