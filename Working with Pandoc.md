@@ -58,10 +58,91 @@ Most Linux users will be comfortable launching the terminal application. For tho
 
 #### Basic operations
 
-Working with pandoc is accomplished by entering commands into the terminal. To start, let’s verify that pandoc is installed by issuing the following command:
+Working with pandoc is accomplished by entering commands into the terminal. 
+
+**Verifying your installation**
+
+To start, let’s verify that pandoc is installed by issuing the following command:
 
 `pandoc --version`
 
-and hit enter. You should see a message telling you which version of pandoc is installed, and giving you some additional information.
+You should see a message telling you which version of pandoc is installed, and giving you some additional information.
+
+**Converting a file**
+
+Basic conversion requires only specifying a 'source' file and an 'output' file.
+
+        pandoc -s input.txt -o output.html
+
+
+[NOTE: If  no  input-file  is specified, input is read from `stdin`. If multiple input files are given, pandoc  will  concatenate  them  all (with blank lines between them) before parsing. Output goes to `stdout` by default.]
+
+The  format  of  the input and output can be specified explicitly using command-line options.  The input format  can  be  specified  using  the `-r` / `--read`  or `-f` / `--from`  options, the output format using the `-w` / `--write`  or `-t` / `--to` options.  Thus, to convert hello.txt from markdown to LaTeX, you could type:
+
+        pandoc -f markdown -t latex hello.txt
+
+To convert hello.html from html to markdown:
+
+        pandoc -f html -t markdown hello.html
+
+If the input or output format is not specified explicitly, pandoc  will attempt  to  guess it from the extensions of the input and output file‐names.  Thus, for example,
+
+        pandoc -o hello.tex hello.txt
+
+will convert hello.txt from markdown to LaTeX.  If no  output  file  is specified  (so  that  output  goes  to stdout), or if the output file's extension is unknown, the output format will default to  HTML.   If  no input  file  is  specified  (so that input comes from stdin), or if the input files' extensions are unknown, the input format will  be  assumed to be markdown unless explicitly specified.
+
+Pandoc uses the UTF-8 character encoding for both input and output.  If
+your local character encoding is not UTF-8, you should pipe  input  and
+utput through iconv:
+
+        iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
+
+
+===
+
+`pandoc test1.md -f markdown -t html -s -o test1.html`
+
+
+#### Options
+
+The following 'General Options' should cover most use cases. A more comprehensive list of options is available via the [pandoc 'User's Guide'](http://johnmacfarlane.net/pandoc/README.html)
+
+**General Options**
+
+`-f FORMAT, -r FORMAT, --from=FORMAT, --read=FORMAT`
+
+Specify input format. FORMAT can be native (native Haskell), json (JSON version of native AST), markdown (pandoc’s extended markdown), markdown_strict (original unextended markdown), markdown_phpextra (PHP Markdown Extra extended markdown), markdown_github (github extended markdown), textile (Textile), rst (reStructuredText), html (HTML), docbook (DocBook), t2t (txt2tags), docx (docx), epub (EPUB), opml (OPML), org (Emacs Org-mode), mediawiki (MediaWiki markup), twiki (TWiki markup), haddock (Haddock markup), or latex (LaTeX). If +lhs is appended to markdown, rst, latex, or html, the input will be treated as literate Haskell source: see Literate Haskell support, below. Markdown syntax extensions can be individually enabled or disabled by appending +EXTENSION or -EXTENSION to the format name. So, for example, markdown_strict+footnotes+definition_lists is strict markdown with footnotes and definition lists enabled, and markdown-pipe_tables+hard_line_breaks is pandoc’s markdown without pipe tables and with hard line breaks. See Pandoc’s markdown, below, for a list of extensions and their names.
+
+`-t FORMAT, -w FORMAT, --to=FORMAT, --write=FORMAT`
+
+Specify output format. FORMAT can be native (native Haskell), json (JSON version of native AST), plain (plain text), markdown (pandoc’s extended markdown), markdown_strict (original unextended markdown), markdown_phpextra (PHP Markdown extra extended markdown), markdown_github (github extended markdown), rst (reStructuredText), html (XHTML 1), html5 (HTML 5), latex (LaTeX), beamer (LaTeX beamer slide show), context (ConTeXt), man (groff man), mediawiki (MediaWiki markup), dokuwiki (DokuWiki markup), textile (Textile), org (Emacs Org-Mode), texinfo (GNU Texinfo), opml (OPML), docbook (DocBook), opendocument (OpenDocument), odt (OpenOffice text document), docx (Word docx), haddock (Haddock markup), rtf (rich text format), epub (EPUB v2 book), epub3 (EPUB v3), fb2 (FictionBook2 e-book), asciidoc (AsciiDoc), icml (InDesign ICML), slidy (Slidy HTML and javascript slide show), slideous (Slideous HTML and javascript slide show), dzslides (DZSlides HTML5 + javascript slide show), revealjs (reveal.js HTML5 + javascript slide show), s5 (S5 HTML and javascript slide show), or the path of a custom lua writer (see Custom writers, below). Note that odt, epub, and epub3 output will not be directed to stdout; an output filename must be specified using the -o/--output option. If +lhs is appended to markdown, rst, latex, beamer, html, or html5, the output will be rendered as literate Haskell source: see Literate Haskell support, below. Markdown syntax extensions can be individually enabled or disabled by appending +EXTENSION or -EXTENSION to the format name, as described above under -f.
+
+`-o FILE, --output=FILE`
+
+Write output to FILE instead of stdout. If FILE is -, output will go to stdout. (Exception: if the output format is odt, docx, epub, or epub3, output to stdout is disabled.)
+
+`--data-dir=DIRECTORY`
+
+Specify the user data directory to search for pandoc data files. If this option is not specified, the default user data directory will be used. This is
+
+        $HOME/.pandoc
+
+in unix,
+
+        C:\Documents And Settings\USERNAME\Application Data\pandoc
+
+in Windows XP, and
+
+        C:\Users\USERNAME\AppData\Roaming\pandoc
+
+in Windows 7. (You can find the default user data directory on your system by looking at the output of pandoc --version.) A reference.odt, reference.docx, default.csl, epub.css, templates, slidy, slideous, or s5 directory placed in this directory will override pandoc’s normal defaults.
+
+`-v, --version`
+
+Print version.
+
+`-h, --help`
+
+Show usage message.
 
 
