@@ -120,75 +120,99 @@ To write a literal $ in a template, use `$$`.
 Some variables are set automatically by pandoc. These vary somewhat depending on the output format, but include metadata fields (such as `title`, `author`, and `date`) as well as the following:
 
 `header-includes`
+
 contents specified by -H/--include-in-header (may have multiple values)
 
 `toc`
+
 non-null value if --toc/--table-of-contents was specified
 
 `body`
+
 body of document
 
 `lang`
+
 language code for HTML or LaTeX documents
 
 `theme`
+
 reveal.js or LaTeX beamer theme
 
 `fontsize`
+
 font size (10pt, 11pt, 12pt) for LaTeX documents
 
 `documentclass`
+
 document class for LaTeX documents
 
 `classoption`
+
 option for LaTeX documentclass, e.g. oneside; may be repeated for multiple options
 
 `geometry`
+
 options for LaTeX geometry class, e.g. margin=1in; may be repeated for multiple options
 
 `linestretch`
+
 adjusts line spacing (requires the setspace package)
 
 `fontfamily`
+
 font package to use for LaTeX documents (with pdflatex): TeXLive has bookman (Bookman), utopia or fourier (Utopia), fouriernc (New Century Schoolbook), times or txfonts (Times), mathpazo or pxfonts or mathpple (Palatino), libertine (Linux Libertine), arev (Arev Sans), and the default lmodern, among others.
 
 `mainfont, sansfont, monofont, mathfont`
+
 fonts for LaTeX documents (works only with xelatex and lualatex)
 
 `colortheme`
+
 colortheme for LaTeX beamer documents
 
 `fonttheme`
+
 fonttheme for LaTeX beamer documents
 
 `linkcolor`
+
 color for internal links in LaTeX documents (red, green, magenta, cyan, blue, black)
 
 `urlcolor`
+
 color for external links in LaTeX documents
 
 `citecolor`
+
 color for citation links in LaTeX documents
 
 `links-as-notes`
+
 causes links to be printed as footnotes in LaTeX documents
 
 `toc`
+
 include table of contents in LaTeX documents
 
 `toc-depth`
+
 level of section to include in table of contents in LaTeX documents
 
 `lof`
+
 include list of figures in LaTeX documents
 
 `lot`
+
 include list of tables in LaTeX documents
 
 `biblio-style`
+
 bibliography style in LaTeX, when used with --natbib
 
 `biblio-files`
+
 bibliography files to use in LaTeX, with --natbib or --biblatex
 
 
@@ -208,15 +232,20 @@ This will include X in the template if variable has a non-null value; otherwise 
 
 When variables can have multiple values (for example, author in a multi-author document), you can use the $for$ keyword:
 
+```
 $for(author)$
 <meta name="author" content="$author$" />
 $endfor$
+```
+
 You can optionally specify a separator to be used between consecutive items:
 
-$for(author)$$author$$sep$, $endfor$
+`$for(author)$$author$$sep$, $endfor$`
+
 A dot can be used to select a field of a variable that takes an object as its value. So, for example:
 
-$author.name$ ($author.affiliation$)
+`$author.name$ ($author.affiliation$)`
+
 If you use custom templates, you may need to revise them as pandoc changes. We recommend tracking the changes in the default templates, and modifying your custom templates accordingly. An easy way to do this is to fork the pandoc-templates repository (http://github.com/jgm/pandoc-templates) and merge in changes after each pandoc release.
 
 
@@ -227,92 +256,94 @@ If you use custom templates, you may need to revise them as pandoc changes. We r
 
 LaTeX:
 
-pandoc -s README -o example4.tex
+`pandoc -s README -o example4.tex`
 
 From LaTeX to markdown:
 
-pandoc -s example4.tex -o example5.text
+`pandoc -s example4.tex -o example5.text`
 
 Rich text format (RTF):
 
-pandoc -s README -o example7.rtf
+`pandoc -s README -o example7.rtf`
 
 Beamer slide show:
 
-pandoc -t beamer SLIDES -o example8.pdf
+`pandoc -t beamer SLIDES -o example8.pdf`
 
 Converting a web page to markdown:
 
-pandoc -s -r html http://www.gnu.org/software/make/ -o example12.text
+`pandoc -s -r html http://www.gnu.org/software/make/ -o example12.text`
 
 From markdown to PDF:
 
-pandoc README -o example13.pdf
+`pandoc README -o example13.pdf`
 
 PDF with numbered sections and a custom LaTeX header:
 
-pandoc -N --template=mytemplate.tex --variable mainfont=Georgia --variable sansfont=Arial --variable monofont="Bitstream Vera Sans Mono" --variable fontsize=12pt --variable version=1.10 README --latex-engine=xelatex --toc -o example14.pdf
+`pandoc -N --template=mytemplate.tex --variable mainfont=Georgia --variable sansfont=Arial --variable monofont="Bitstream Vera Sans Mono" --variable fontsize=12pt --variable version=1.10 README --latex-engine=xelatex --toc -o example14.pdf`
 
 HTML slide shows:
 
-pandoc -s --mathml -i -t dzslides SLIDES -o example16a.html
-pandoc -s --webtex -i -t slidy SLIDES -o example16b.html
-pandoc -s --mathjax -i -t revealjs SLIDES -o example16d.html
+`pandoc -s --mathml -i -t dzslides SLIDES -o example16a.html`
+`pandoc -s --webtex -i -t slidy SLIDES -o example16b.html`
+`pandoc -s --mathjax -i -t revealjs SLIDES -o example16d.html`
 
 TeX math in HTML:
 
-pandoc math.text -s -o mathDefault.html
-pandoc math.text -s --mathml -o mathMathML.html
-pandoc math.text -s --webtex -o mathWebTeX.html
-pandoc math.text -s --mathjax -o mathMathJax.html
-pandoc math.text -s --latexmathml -o mathLaTeXMathML.html
+`pandoc math.text -s -o mathDefault.html`
+`pandoc math.text -s --mathml -o mathMathML.html`
+`pandoc math.text -s --webtex -o mathWebTeX.html`
+`pandoc math.text -s --mathjax -o mathMathJax.html`
+`pandoc math.text -s --latexmathml -o mathLaTeXMathML.html`
 
 Syntax highlighting of delimited code blocks:
 
-pandoc code.text -s --highlight-style pygments -o example18a.html
-pandoc code.text -s --highlight-style kate -o example18b.html
-pandoc code.text -s --highlight-style monochrome -o example18c.html
-pandoc code.text -s --highlight-style espresso -o example18d.html
-pandoc code.text -s --highlight-style haddock -o example18e.html
-pandoc code.text -s --highlight-style tango -o example18f.html
-pandoc code.text -s --highlight-style zenburn -o example18g.html
+`pandoc code.text -s --highlight-style pygments -o example18a.html`
+`pandoc code.text -s --highlight-style kate -o example18b.html`
+`pandoc code.text -s --highlight-style monochrome -o example18c.html`
+`pandoc code.text -s --highlight-style espresso -o example18d.html`
+`pandoc code.text -s --highlight-style haddock -o example18e.html`
+`pandoc code.text -s --highlight-style tango -o example18f.html`
+`pandoc code.text -s --highlight-style zenburn -o example18g.html`
 
 OpenDocument XML:
 
-pandoc README -s -t opendocument -o example20.xml
+`pandoc README -s -t opendocument -o example20.xml`
+
 ODT (OpenDocument Text, readable by OpenOffice):
 
-pandoc README -o example21.odt
+`pandoc README -o example21.odt`
 
 MediaWiki markup:
 
-pandoc -s -S -t mediawiki --toc README -o example22.wiki
+`pandoc -s -S -t mediawiki --toc README -o example22.wiki`
 
 Markdown citations:
 
-pandoc -s -S --biblio biblio.bib --csl chicago-author-date.csl CITATIONS -o example24a.html
-pandoc -s -S --biblio biblio.bib --csl chicago-fullnote-bibliography.csl CITATIONS -o example24b.html
-pandoc -s -S --biblio biblio.bib --csl ieee.csl CITATIONS -t man -o example24c.1
+`pandoc -s -S --biblio biblio.bib --csl chicago-author-date.csl CITATIONS -o example24a.html`
+`pandoc -s -S --biblio biblio.bib --csl chicago-fullnote-bibliography.csl CITATIONS -o example24b.html`
+`pandoc -s -S --biblio biblio.bib --csl ieee.csl CITATIONS -t man -o example24c.1`
 
 
 Word docx:
 
-pandoc -s -S README -o example29.docx
+`pandoc -s -S README -o example29.docx`
+
 LaTeX math to docx:
 
-pandoc -s math.tex -o example30.docx
-
+`pandoc -s math.tex -o example30.docx`
 
 MediaWiki to html5:
 
-pandoc -f mediawiki -t html5 -s haskell.wiki -o example32.html
+`pandoc -f mediawiki -t html5 -s haskell.wiki -o example32.html`
 
 Docx with a reference docx:
 
-pandoc -S --reference-docx twocolumns.docx -o UsersGuide.docx README
+`pandoc -S --reference-docx twocolumns.docx -o UsersGuide.docx README`
+
 Docx to markdown, including math:
 
-pandoc -s example30.docx -t markdown -o example35.md
+`pandoc -s example30.docx -t markdown -o example35.md`
 
 
 
