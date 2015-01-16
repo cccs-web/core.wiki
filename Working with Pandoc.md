@@ -58,11 +58,7 @@ Most Linux users will be comfortable launching the terminal application. For tho
 
 #### Basic operations
 
-Working with pandoc is accomplished by entering commands into the terminal. 
-
-**Verifying your installation**
-
-To start, let’s verify that pandoc is installed by issuing the following command:
+Operating pandoc is accomplished by entering commands into the terminal. To start, let’s verify that pandoc is installed by issuing the following command:
 
 `pandoc --version`
 
@@ -70,76 +66,127 @@ You should see a message telling you which version of pandoc is installed, and g
 
 **Converting a file**
 
-Basic conversion requires only specifying a 'source' file and an 'output' file.
+Basic conversion requires only specifying a 'source' file and an 'output' file, such as follows:
 
-        pandoc -s input.txt -o output.html
+        pandoc input.txt -o output.html
 
+In the example above, the one 'option' tag (also known as a 'flag') is used: `-o`.  This tag means "output (and it can also be spelled out as a full word: `--output`. 
+
+The command entry syntax is rather flexible in the sense that the order of operations can vary as long as appropriate option flags
+are used. Thus, the following two command will produce the same result:
+
+        pandoc -o output.html input.txt 
 
 [NOTE: If  no  input-file  is specified, input is read from `stdin`. If multiple input files are given, pandoc  will  concatenate  them  all (with blank lines between them) before parsing. Output goes to `stdout` by default.]
 
-The  format  of  the input and output can be specified explicitly using command-line options.  The input format  can  be  specified  using  the `-r` / `--read`  or `-f` / `--from`  options, the output format using the `-w` / `--write`  or `-t` / `--to` options.  Thus, to convert hello.txt from markdown to LaTeX, you could type:
 
-        pandoc -f markdown -t latex hello.txt
+A document's format can be specified explicitly.  The input format  is specified  using  the `-r` / `--read`  or `-f` / `--from` options. The output format is specified using the `-w` / `--write`  or `-t` / `--to` options. Thus, to convert hello.txt from markdown to LaTeX, you could type:
 
-To convert hello.html from html to markdown:
+        pandoc -f markdown -t latex example.txt -o example.pdf
 
-        pandoc -f html -t markdown hello.html
+*also*
 
-If the input or output format is not specified explicitly, pandoc  will attempt  to  guess it from the extensions of the input and output file‐names.  Thus, for example,
+        pandoc example.txt -f markdown -t latex -o example.pdf
 
-        pandoc -o hello.tex hello.txt
+If the input or output format is not specified explicitly, pandoc  will attempt  to  guess it from the extensions of the input and output file‐names.  Thus, the command:
 
-will convert hello.txt from markdown to LaTeX.  If no  output  file  is specified  (so  that  output  goes  to stdout), or if the output file's extension is unknown, the output format will default to  HTML.   If  no input  file  is  specified  (so that input comes from stdin), or if the input files' extensions are unknown, the input format will  be  assumed to be markdown unless explicitly specified.
+        pandoc -o example.md example.pdf
 
-Pandoc uses the UTF-8 character encoding for both input and output.  If your local character encoding is not UTF-8, you should pipe  input  and utput through iconv:
+will convert `example.md` from markdown to a LaTeX-generated pdf document.
+
+[NOTE: If the input files' extensions are unknown, the input format will  be  assumed to be markdown unless explicitly specified.]
+
+IMPORTANT: Pandoc uses the [UTF-8 character encoding](http://en.wikipedia.org/wiki/UTF-8) for both input and output.  If your local character encoding [is not UTF-8](http://www.iana.org/assignments/character-sets/character-sets.xhtml), you will need to  pipe `input` and `output` through `iconv`:
 
         iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
 
 
-===
-
-`pandoc test1.md -f markdown -t html -s -o test1.html`
+**Referencing a Template for Stylized File Conversions**
 
 
-#### General Options
+
+#### Options -- Quick Reference Guide
 
 The following 'General Options' should cover most use cases. A more comprehensive list of options is available via the [pandoc 'User's Guide'](http://johnmacfarlane.net/pandoc/README.html)
 
+**General File Definition**
 
 `-f FORMAT, -r FORMAT, --from=FORMAT, --read=FORMAT`
 
-Specify input format. FORMAT can be native (native Haskell), json (JSON version of native AST), markdown (pandoc’s extended markdown), markdown_strict (original unextended markdown), markdown_phpextra (PHP Markdown Extra extended markdown), markdown_github (github extended markdown), textile (Textile), rst (reStructuredText), html (HTML), docbook (DocBook), t2t (txt2tags), docx (docx), epub (EPUB), opml (OPML), org (Emacs Org-mode), mediawiki (MediaWiki markup), twiki (TWiki markup), haddock (Haddock markup), or latex (LaTeX). If +lhs is appended to markdown, rst, latex, or html, the input will be treated as literate Haskell source: see Literate Haskell support, below. Markdown syntax extensions can be individually enabled or disabled by appending +EXTENSION or -EXTENSION to the format name. So, for example, markdown_strict+footnotes+definition_lists is strict markdown with footnotes and definition lists enabled, and markdown-pipe_tables+hard_line_breaks is pandoc’s markdown without pipe tables and with hard line breaks. See Pandoc’s markdown, below, for a list of extensions and their names.
+Specify input format. Markdown syntax extensions can be individually enabled or disabled by appending `+EXTENSION` or `-EXTENSION` to the format name. So, for example, `markdown_strict+footnotes+definition_lists` is strict markdown with footnotes and definition lists enabled, and `markdown-pipe_tables+hard_line_breaks` is pandoc’s markdown without pipe tables and with hard line breaks. See [Pandoc’s markdown](http://johnmacfarlane.net/pandoc/README.html#pandocs-markdown), for a list of extensions and their names.
 
 `-t FORMAT, -w FORMAT, --to=FORMAT, --write=FORMAT`
 
-Specify output format. FORMAT can be native (native Haskell), json (JSON version of native AST), plain (plain text), markdown (pandoc’s extended markdown), markdown_strict (original unextended markdown), markdown_phpextra (PHP Markdown extra extended markdown), markdown_github (github extended markdown), rst (reStructuredText), html (XHTML 1), html5 (HTML 5), latex (LaTeX), beamer (LaTeX beamer slide show), context (ConTeXt), man (groff man), mediawiki (MediaWiki markup), dokuwiki (DokuWiki markup), textile (Textile), org (Emacs Org-Mode), texinfo (GNU Texinfo), opml (OPML), docbook (DocBook), opendocument (OpenDocument), odt (OpenOffice text document), docx (Word docx), haddock (Haddock markup), rtf (rich text format), epub (EPUB v2 book), epub3 (EPUB v3), fb2 (FictionBook2 e-book), asciidoc (AsciiDoc), icml (InDesign ICML), slidy (Slidy HTML and javascript slide show), slideous (Slideous HTML and javascript slide show), dzslides (DZSlides HTML5 + javascript slide show), revealjs (reveal.js HTML5 + javascript slide show), s5 (S5 HTML and javascript slide show), or the path of a custom lua writer (see Custom writers, below). Note that odt, epub, and epub3 output will not be directed to stdout; an output filename must be specified using the -o/--output option. If +lhs is appended to markdown, rst, latex, beamer, html, or html5, the output will be rendered as literate Haskell source: see Literate Haskell support, below. Markdown syntax extensions can be individually enabled or disabled by appending +EXTENSION or -EXTENSION to the format name, as described above under -f.
+Specify output format. Note that `odt`, `epub`, and `epub3` output will not be directed to stdout; an output filename must be specified using the `-o`/`--output` option. If `+lhs` is appended to `markdown`, `rst`, `latex`, `beamer`, `html`, or `html5`, the output will be rendered as literate Haskell source (see [Literate Haskell support](http://johnmacfarlane.net/pandoc/README.html#literate-haskell-support)]. Markdown syntax extensions can be individually enabled or disabled by appending `+EXTENSION` or `-EXTENSION` to the format name, as described above under `-f`, above.
 
 `-o FILE, --output=FILE`
 
-Write output to FILE instead of stdout. If FILE is -, output will go to stdout. (Exception: if the output format is odt, docx, epub, or epub3, output to stdout is disabled.)
+Write output to `FILE` instead of `stdout`. If `FILE` is `-` (blank or absent), output will go to `stdout`. (Exception: if the output format is `odt`, `docx`, `epub`, or `epub3`, output to `stdout` is disabled.)
 
 `--data-dir=DIRECTORY`
 
-Specify the user data directory to search for pandoc data files. If this option is not specified, the default user data directory will be used. This is
+Specify the user data directory to search for pandoc data files. If this option is not specified, the default user data directory will be used. For UNIX or UNIX-like systems, this is
 
         $HOME/.pandoc
 
-in unix,
+For Windows XP, the path is
 
         C:\Documents And Settings\USERNAME\Application Data\pandoc
 
-in Windows XP, and
+For Windows 7, the path is
 
         C:\Users\USERNAME\AppData\Roaming\pandoc
 
-in Windows 7. (You can find the default user data directory on your system by looking at the output of pandoc --version.) A reference.odt, reference.docx, default.csl, epub.css, templates, slidy, slideous, or s5 directory placed in this directory will override pandoc’s normal defaults.
-
-`-v, --version`
-
-Print version.
-
-`-h, --help`
-
-Show usage message.
+[NOTE: You can find the default user data directory on your system by looking at the output of pandoc --version. A reference.odt, reference.docx, default.csl, epub.css, templates, slidy, slideous, or s5 directory placed in this directory will override pandoc’s normal defaults.]
 
 
+**Reader Options**
+
+`-R, --parse-raw`
+
+Parse untranslatable HTML codes and LaTeX environments as raw HTML or LaTeX, instead of ignoring them. Affects only HTML and LaTeX input. Raw HTML can be printed in markdown, reStructuredText, HTML, Slidy, Slideous, DZSlides, reveal.js, and S5 output; raw LaTeX can be printed in markdown, reStructuredText, LaTeX, and ConTeXt output. The default is for the readers to omit untranslatable HTML codes and LaTeX environments. (The LaTeX reader does pass through untranslatable LaTeX commands, even if -R is not specified.)
+
+`-S, --smart`
+
+Produce typographically correct output, converting straight quotes to curly quotes, --- to em-dashes, -- to en-dashes, and ... to ellipses. Nonbreaking spaces are inserted after certain abbreviations, such as “Mr.” (Note: This option is significant only when the input format is markdown, markdown_strict, textile or twiki. It is selected automatically when the input format is textile or the output format is latex or context, unless --no-tex-ligatures is used.)
+
+`--old-dashes`
+
+Selects the pandoc <= 1.8.2.1 behavior for parsing smart dashes: - before a numeral is an en-dash, and -- is an em-dash. This option is selected automatically for textile input.
+
+`--base-header-level=NUMBER`
+
+Specify the base level for headers (defaults to 1).
+
+`--default-image-extension=EXTENSION`
+
+Specify a default extension to use when image paths/URLs have no extension. This allows you to use the same source for formats that require different kinds of images. Currently this option only affects the markdown and LaTeX readers.
+
+`--normalize`
+
+Normalize the document after reading: merge adjacent Str or Emph elements, for example, and remove repeated Spaces.
+
+`-p, --preserve-tabs`
+
+Preserve tabs instead of converting them to spaces (the default). Note that this will only affect tabs in literal code spans and code blocks; tabs in regular text will be treated as spaces.
+
+`--tab-stop=NUMBER`
+
+Specify the number of spaces per tab (default is 4).
+
+`--track-changes=accept|reject|all`
+
+Specifies what to do with insertions and deletions produced by the MS Word “track-changes” feature. accept (the default), inserts all insertions, and ignores all deletions. reject inserts all deletions and ignores insertions. all puts in both insertions and deletions, wrapped in spans with insertion and deletion classes, respectively. The author and time of change is included. all is useful for scripting: only accepting changes from a certain reviewer, say, or before a certain date. This option only affects the docx reader.
+
+`--extract-media=DIR`
+
+Extract images and other media contained in a docx or epub container to the path DIR, creating it if necessary, and adjust the images references in the document so they point to the extracted files. This option only affects the docx and epub readers.
+
+
+**Writer Options**
+
+
+**Citation Rendering**
+
+
+**Math Rendering**
