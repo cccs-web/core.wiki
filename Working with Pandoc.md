@@ -123,16 +123,16 @@ Some variables are set automatically by pandoc. These vary somewhat depending on
 |---|---|
 |`header-includes`
 |contents specified by -H/--include-in-header (may have multiple values)
-||
+|
 |`toc`
 |non-null value if --toc/--table-of-contents was specified
-||
+|
 |`body`
 |body of document
-||
+|
 |`lang`
 |language code for HTML or LaTeX documents
-||
+|
 
 `theme`
 
