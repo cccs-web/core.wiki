@@ -121,99 +121,30 @@ Some variables are set automatically by pandoc. These vary somewhat depending on
 
 |||
 |---|---|
-|`header-includes`
-|contents specified by -H/--include-in-header (may have multiple values)
-|
-|`toc`
-|non-null value if --toc/--table-of-contents was specified
-|
-|`body`
-|body of document
-|
-|`lang`
-|language code for HTML or LaTeX documents
-|
-
-`theme`
-
-reveal.js or LaTeX beamer theme
-
-`fontsize`
-
-font size (10pt, 11pt, 12pt) for LaTeX documents
-
-`documentclass`
-
-document class for LaTeX documents
-
-`classoption`
-
-option for LaTeX documentclass, e.g. oneside; may be repeated for multiple options
-
-`geometry`
-
-options for LaTeX geometry class, e.g. margin=1in; may be repeated for multiple options
-
-`linestretch`
-
-adjusts line spacing (requires the setspace package)
-
-`fontfamily`
-
-font package to use for LaTeX documents (with pdflatex): TeXLive has bookman (Bookman), utopia or fourier (Utopia), fouriernc (New Century Schoolbook), times or txfonts (Times), mathpazo or pxfonts or mathpple (Palatino), libertine (Linux Libertine), arev (Arev Sans), and the default lmodern, among others.
-
-`mainfont, sansfont, monofont, mathfont`
-
-fonts for LaTeX documents (works only with xelatex and lualatex)
-
-`colortheme`
-
-colortheme for LaTeX beamer documents
-
-`fonttheme`
-
-fonttheme for LaTeX beamer documents
-
-`linkcolor`
-
-color for internal links in LaTeX documents (red, green, magenta, cyan, blue, black)
-
-`urlcolor`
-
-color for external links in LaTeX documents
-
-`citecolor`
-
-color for citation links in LaTeX documents
-
-`links-as-notes`
-
-causes links to be printed as footnotes in LaTeX documents
-
-`toc`
-
-include table of contents in LaTeX documents
-
-`toc-depth`
-
-level of section to include in table of contents in LaTeX documents
-
-`lof`
-
-include list of figures in LaTeX documents
-
-`lot`
-
-include list of tables in LaTeX documents
-
-`biblio-style`
-
-bibliography style in LaTeX, when used with --natbib
-
-`biblio-files`
-
-bibliography files to use in LaTeX, with --natbib or --biblatex
-
+|`header-includes`|contents specified by -H/--include-in-header (may have multiple values)|
+|`toc`|non-null value if --toc/--table-of-contents was specified|
+|`body`|body of document|
+|`lang`|language code for HTML or LaTeX documents|
+|`theme`|reveal.js or LaTeX beamer theme
+|`fontsize`|font size (10pt, 11pt, 12pt) for LaTeX documents|
+|`documentclass`|document class for LaTeX documents|
+|`classoption`|option for LaTeX documentclass, e.g. oneside; may be repeated for multiple options|
+|`geometry`|options for LaTeX geometry class, e.g. margin=1in; may be repeated for multiple options|
+|`linestretch`|adjusts line spacing (requires the setspace package)|
+|`fontfamily`|font package to use for LaTeX documents (with pdflatex): TeXLive has bookman (Bookman), utopia or fourier (Utopia), fouriernc (New Century Schoolbook), times or txfonts (Times), mathpazo or pxfonts or mathpple (Palatino), libertine (Linux Libertine), arev (Arev Sans), and the default lmodern, among others.|
+|`mainfont, sansfont, monofont, mathfont`|fonts for LaTeX documents (works only with xelatex and lualatex)|
+|`colortheme`|colortheme for LaTeX beamer documents|
+|`fonttheme`|fonttheme for LaTeX beamer documents|
+|`linkcolor`|color for internal links in LaTeX documents (red, green, magenta, cyan, blue, black)|
+|`urlcolor`|color for external links in LaTeX documents|
+|`citecolor`|color for citation links in LaTeX documents|
+|`links-as-notes`|causes links to be printed as footnotes in LaTeX documents|
+|`toc`|include table of contents in LaTeX documents|
+|`toc-depth`|level of section to include in table of contents in LaTeX documents|
+|`lof`|include list of figures in LaTeX documents|
+|`lot`|include list of tables in LaTeX documents|
+|`biblio-style`|bibliography style in LaTeX, when used with --natbib|
+|`biblio-files`|bibliography files to use in LaTeX, with --natbib or --biblatex|
 
 Variables may be set at the command line using the -V/--variable option. Variables set in this way override metadata fields with the same name.
 
