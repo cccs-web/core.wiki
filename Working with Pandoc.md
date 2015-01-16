@@ -277,7 +277,7 @@ Docx to markdown, including math:
 
 
 
-## Pandoc Conversion Options: Quick Reference Guide
+## Conversion Options: Quick Reference Guide
 
 The following 'General Options' should cover most use cases. A more comprehensive list of options is available via the [pandoc 'User's Guide'](http://johnmacfarlane.net/pandoc/README.html)
 
