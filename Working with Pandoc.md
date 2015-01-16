@@ -119,8 +119,8 @@ To write a literal $ in a template, use `$$`.
 
 Some variables are set automatically by pandoc. These vary somewhat depending on the output format, but include metadata fields (such as `title`, `author`, and `date`) as well as the following:
 
-|---|---|
 |||
+|---|---|
 |`header-includes`
 |contents specified by -H/--include-in-header (may have multiple values)
 ||
@@ -133,6 +133,7 @@ Some variables are set automatically by pandoc. These vary somewhat depending on
 |`lang`
 |language code for HTML or LaTeX documents
 ||
+
 `theme`
 
 reveal.js or LaTeX beamer theme
