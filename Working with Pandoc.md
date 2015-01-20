@@ -101,13 +101,61 @@ IMPORTANT: Pandoc uses the [UTF-8 character encoding](http://en.wikipedia.org/wi
         iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
 
 
-**Referencing a Template for Stylized File Conversions**
+**Referencing and Templating for Stylized File Conversions**
+
 
 When the -s/--standalone option is used, pandoc uses a template to add header and footer material that is needed for a self-standing document. To see the default template that is used, just type
 
 `pandoc -D FORMAT`
 
-where `FORMAT` is the name of the output format. A custom template can be specified using the `--template` option. You can also override the system default templates for a given output format `FORMAT` by putting a file `templates/default.FORMAT` in the user data directory (see `--data-dir`, above). Exceptions: For `odt` output, customize the `default.opendocument` template. For `pdf` output, customize the `default.latex` template.
+where `FORMAT` is the name of the output format. 
+
+
+*Referencing .docx filetypes*
+
+
+Pandoc has a unique code command for referencing the custom styles in a `*.docx` file: `--reference-docx`
+
+
+The pandoc documentation referencs this example command string :
+
+`pandoc -S --reference-docx twocolumns.docx -o UsersGuide.docx README`
+
+Here's the breakdown:
+
+[[call to pandoc]][[--standalone print signifier]][[--reference-docx identifying style template]][[--output identifier]][[name-of-output-file.docsx]][[source-file-name]]
+
+Again, be encouraged to play around a bit with the syntax; Pandoc is very flexible in this regard.  For example, you can attempt to issue the command when your are operating from the folder containing the target document and calling a template file stored in a different folder location:
+
+`cd ~/cccs/blog-preparation`  [##Here I am switching to my blog folder]
+
+`pandoc -o defining_FPIC-demo.docx defining_FPIC.md -S --reference-docx /home/aaron/cccs/admin-cccs/doc_templates/standard_prose.docx`
+
+Using this code:
+
+`pandoc` - calls programme
+
+`-o` defines output file, given as `defining_FPIC-demo.docx`
+
+`defining_FPIC.md` is then specified as source
+
+`-S` specifies that we want to print a "standalone" document
+
+`--reference-docx` calls the template, which is identified by path: `~/cccs/admin-cccs/doc_templates/standard_prose.docx`
+
+
+Here's a slightly different command syntax, where i call on the source material by specifying its path and print into the folder containing the template document:
+
+`cd ~/cccs/admin-cccs/doc_templates`
+
+`&&`
+
+`pandoc ~/cccs/blog-preparation/defining_FPIC.md -S --reference-docx standard_prose-TEST.docx -o demo.docx`
+
+
+*Templating*
+
+A custom template can be specified using the `--template` option. You can also override the system default templates for a given output format `FORMAT` by putting a file `templates/default.FORMAT` in the user data directory (see `--data-dir`, above). Exceptions: For `odt` output, customize the `default.opendocument` template. For `pdf` output, customize the `default.latex` template.
 
 Templates may contain 'variables'. Variable names are sequences of alphanumerics, -, and _, starting with a letter. A variable name surrounded by $ signs will be replaced by its value. For example, the string `$title$` in
 
@@ -181,7 +229,7 @@ If you use custom templates, you may need to revise them as pandoc changes. We r
 
 
 
-#### Examples
+#### Example Conversions
 
 
 LaTeX:
