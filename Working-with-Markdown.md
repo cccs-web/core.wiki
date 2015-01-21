@@ -15,6 +15,7 @@ Markdown is free software, available under a [BSD-style open source license](htt
 ### References:
 
 * [Daring Fireball: Markdown](http://daringfireball.net/projects/markdown/)
+* [Wikipedia: Markdown](http://en.wikipedia.org/wiki/Markdown)
 * [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/)
     * [Markdown Basics](https://help.github.com/articles/markdown-basics/)
     * [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
