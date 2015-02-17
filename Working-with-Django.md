@@ -19,3 +19,5 @@ for more help
 
 * [James Brewer](https://thinkster.io/author/brewer). "[Building Web Applications with Django and AngularJS](https://thinkster.io/django-angularjs-tutorial/)"
    - Tutorial for building a build a simplified Google+ clone called “Not Google Plus” with Django and AngularJS. The goal is to give a brief overview of how Django and AngularJS play together and how these technologies can be combined to build web applications. James places a heavy emphasis on building good engineering habits, considering the trade-offs that come from making architectural decisions and seeking to ensure  high quality code.
+
+* [Glyn Jackson](http://glynjackson.org/)
