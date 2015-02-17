@@ -8,8 +8,16 @@ for more help
  'django help'
 
 
+## Resources for Integrating Django with Bootstrap
 
-## Helpful Resources
+* https://github.com/earle/django-bootstrap
+* https://github.com/dyve/django-bootstrap-toolkit
+
+## Resources for Building Django Forms 
+
+* https://github.com/maraujop/django-crispy-forms
+
+## Resources for Learning Django
 
 * [Andrew Montalenti](http://www.pixelmonkey.org/about). "[Build a web app fast: Python, HTML & JavaScript resources](http://www.pixelmonkey.org/2012/06/14/web-app)"
    - A compilation of Python, HTML/CSS, and JavaScript resources for building  a modern web application, including a good discussion of the benefits and drawbacks of Django.
