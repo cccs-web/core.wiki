@@ -123,7 +123,8 @@ django update_translation_fields
 
 After upgrading you will need to either restart the site service or start it as appropriate:
 ```
-~ $ sudo service webcore_production restart
-webcore_production stop/waiting
-webcore_production start/running, process 16379
+~ $ sudo service cccs_production restart
+cccs_production stop/waiting
+cccs_production start/running, process 16379
 ```
+(also cccs_abadi, cccs_staging)
