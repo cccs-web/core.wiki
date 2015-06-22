@@ -40,8 +40,8 @@ time to this task, and expands estimates.  In the case of Spanish, even though t
 of any country in the world, probably you would equate Spanish with the Spanish flag.  Thus you'd make sure the following
 is in place:
 
-                        {% elif "es" == language.code %}
-                            <img src="/media/uploads/images/flags/Spain.png" alt="{{ language.code }}" />
+      } else if ( "es" === langcode ) {
+            flagname = "Spain"
 
 All the actual images are already in place, so you just need to add the line above to get it to work.  Then, the hardest part, in several steps,
 is to re-initialize template and data use with the following commands:
@@ -53,8 +53,10 @@ workon production
 django sync_translation_fields
 # You will be prompted for a bunch of changes.  Answer affirmatively to each until you do them all (some 20 or more prompts, so have patience).
 Then back out again to the ubuntu account and go to your maintenance account, which for me is "xeno":
-sudo su - xeno
+sudo su - yourshellaccount
 # and do the following command:
 sudo service cccs_production restart
+exit # from your shell account
+exit # from ubuntu account
 ---snip---
 That should be it.  Check the site, and make sure your changes went through properly, and you should be good to go.
